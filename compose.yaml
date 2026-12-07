@@ -1,0 +1,25 @@
+# HTTP server: MD_PDF_TOKEN=$(openssl rand -hex 32) docker compose up
+# Add --build to use the sources of this folder instead of the published image.
+services:
+  md-pdf:
+    image: ghcr.io/alustrement/mcp-md-pdf-generator:1
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000" # put an HTTPS proxy in front of it to open it to others
+    environment:
+      MD_PDF_TOKEN: ${MD_PDF_TOKEN:?set it to a long random value}
+      # Address of the server as seen by its users, for the download links.
+      MD_PDF_PUBLIC_URL: ${MD_PDF_PUBLIC_URL:-http://localhost:3000}
+      MD_PDF_BRAND: ${MD_PDF_BRAND:-default}
+    # One line per brand; the folder name in /brands is the name of the brand.
+    # volumes:
+    #   - ../my-brand-theme:/brands/my-brand:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g
+    shm_size: 512m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    pids_limit: 512
+    restart: unless-stopped

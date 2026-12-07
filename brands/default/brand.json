@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "name": "default",
+  "lang": "en",
+  "identity": {},
+  "images": {},
+  "colors": {
+    "bg": "#fafafa",
+    "surface": "#f4f5f7",
+    "tint": "#e9edf3",
+    "card": "#ffffff",
+    "ink": "#1a1f29",
+    "body": "#454c59",
+    "muted": "#6b7280",
+    "line": "#dde1e7",
+    "accent": "#2f5d8c",
+    "accentDark": "#1f3f60",
+    "accentSoft": "#8fb8de",
+    "highlight": "#e0a03a",
+    "highlightTint": "#fbf2e0",
+    "band": "#1f2a3a",
+    "bandInk": "#ffffff",
+    "bandBody": "#d5dce6"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter",
+      "fallback": "'Helvetica Neue', Arial, sans-serif"
+    },
+    "body": {
+      "family": "Inter",
+      "fallback": "'Segoe UI', Roboto, Arial, sans-serif",
+      "files": {
+        "fonts/inter-latin-400-normal.woff2": "400",
+        "fonts/inter-latin-400-italic.woff2": "400 italic",
+        "fonts/inter-latin-500-normal.woff2": "500",
+        "fonts/inter-latin-600-normal.woff2": "600",
+        "fonts/inter-latin-600-italic.woff2": "600 italic",
+        "fonts/inter-latin-700-normal.woff2": "700",
+        "fonts/inter-latin-800-normal.woff2": "800"
+      }
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "fallback": "'DejaVu Sans Mono', Consolas, monospace"
+    }
+  },
+  "look": {
+    "corners": "soft",
+    "headingWeight": 700,
+    "headingSpacing": "normal",
+    "headingCase": "none",
+    "eyebrow": "plain",
+    "highlight": "marker",
+    "notes": "filled",
+    "kpis": "plain",
+    "steps": "outline",
+    "cards": "outline",
+    "tables": "lines",
+    "cover": "plain",
+    "markers": "none",
+    "numbers": "plain"
+  }
+}

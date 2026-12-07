@@ -1,0 +1,45 @@
+{
+  "name": "mcp-md-pdf-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn Markdown into branded PDFs: documents, slide decks, business cards and flyers. Custom themes, CLI, MCP server and Claude Code skills.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alustrement/mcp-md-pdf-generator.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "mcp-md-pdf-generator": "bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:image": "node test/image.mjs",
+    "cheatsheet": "node bin/cli.mjs cheatsheet",
+    "examples": "node bin/cli.mjs doc templates/doc.md -o out/example-doc.pdf && node bin/cli.mjs slides templates/slides.md -o out/example-slides.pdf && node bin/cli.mjs print templates/business-card.md -o out/example-business-card.pdf && node bin/cli.mjs print templates/flyer.md -o out/example-flyer.pdf"
+  },
+  "author": "alustrement",
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "@marp-team/marp-cli": "^4.5.1",
+    "@marp-team/marp-core": "^4.4.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "@okathira/ghostpdl-wasm": "^1.1.0",
+    "@puppeteer/browsers": "^3.3.1",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-attrs": "^5.0.1",
+    "markdown-it-container": "^4.0.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "mermaid": "^12.3.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "puppeteer-core": "^25.18.1",
+    "zod": "^4.6.7"
+  }
+}

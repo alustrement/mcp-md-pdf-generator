@@ -1,0 +1,229 @@
+/* ------------------------------------------------------------------ */
+/* Print pieces (business cards, flyers…): base shared by every brand */
+/* Loaded after doc.css, whose blocks are reused and scaled to the     */
+/* format (--zoom). Sizes set by lib/print.mjs: --trim-w, --trim-h,    */
+/* --bleed, --slug (crop marks), --margin, --safe. The optional        */
+/* print.css of the brand is loaded after this file.                   */
+/* ------------------------------------------------------------------ */
+
+html {
+  hyphens: manual;
+}
+
+.md-sheet {
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+  break-inside: avoid;
+}
+
+.md-sheet:last-child {
+  break-after: auto;
+}
+
+.md-marks {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+/* A face covers the trimmed size and the bleed: its background runs off the edge. */
+.md-face {
+  position: absolute;
+  left: var(--slug);
+  top: var(--slug);
+  width: calc(var(--trim-w) + 2 * var(--bleed) + var(--spare));
+  height: calc(var(--trim-h) + 2 * var(--bleed) + var(--spare));
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.md-face-tint {
+  background: var(--tint);
+}
+
+.md-face-dark {
+  background: var(--band);
+}
+
+/* Trimmed area, empty and behind the content: for brands to decorate. Shapes may
+   stick out of it, into the bleed. */
+.md-decor {
+  position: absolute;
+  left: var(--bleed);
+  top: var(--bleed);
+  width: var(--trim-w);
+  height: var(--trim-h);
+}
+
+.md-area {
+  position: absolute;
+  left: calc(var(--bleed) + var(--margin));
+  top: calc(var(--bleed) + var(--margin));
+  width: calc(var(--trim-w) - 2 * var(--margin));
+  height: calc(var(--trim-h) - 2 * var(--margin));
+}
+
+.md-content {
+  zoom: var(--zoom);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.md-content > * {
+  flex: none;
+}
+
+.md-content > :last-child,
+.md-band > :last-child {
+  margin-bottom: 0;
+}
+
+/* Text --------------------------------------------------------------- */
+
+/* Title sized to the piece. */
+.md-content h1 {
+  font-size: calc(min(var(--trim-w) * 0.075, var(--trim-h) * 0.09, 14mm) / var(--zoom));
+  line-height: 1.08;
+  margin: 0 0 3mm;
+}
+
+.md-content h2 {
+  margin: 4mm 0 2mm;
+}
+
+.md-content h3 {
+  margin: 3mm 0 1.5mm;
+}
+
+.md-content h6 + :is(h1, h2, h3) {
+  margin-top: 0;
+}
+
+/* Never below 6 pt on paper, whatever the scale. */
+.md-content h6 {
+  font-size: max(7.5pt, calc(6pt / var(--zoom)));
+  margin: 0 0 2mm;
+}
+
+.md-content .md-small {
+  font-size: max(8.5pt, calc(6pt / var(--zoom)));
+}
+
+.md-content > :first-child {
+  margin-top: 0;
+}
+
+/* Links are dead on paper: no underline. */
+.md-content a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Content pushed to the bottom of the face. */
+.md-content > .md-bottom {
+  margin: auto 0 0;
+}
+
+.md-bottom > :first-child {
+  margin-top: 0;
+}
+
+/* Dark strip across the face, down to the bleed when it comes last. Its text
+   stays aligned with the rest. */
+.md-band {
+  --inner: max(var(--safe), var(--margin) * 0.6);
+  --edge: calc((var(--bleed) + var(--margin)) / var(--zoom));
+  position: relative;
+  margin: 4mm calc(-1 * (var(--edge) + var(--spare) / var(--zoom))) 4mm calc(-1 * var(--edge));
+  padding: 4mm calc(var(--edge) + var(--spare) / var(--zoom)) 4mm var(--edge);
+  background: var(--band);
+}
+
+.md-content > .md-band:last-child {
+  margin-top: auto;
+  padding-top: calc(var(--inner) / var(--zoom));
+  margin-bottom: calc(-1 * (var(--edge) + var(--spare) / var(--zoom)));
+  padding-bottom: calc((var(--bleed) + var(--spare) + var(--inner)) / var(--zoom));
+}
+
+/* Portrait (![](…){.portrait}) in the top right corner; text keeps clear of it. */
+.md-content img.portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: calc(3mm * var(--r));
+  margin: 0;
+}
+
+.md-content > p:has(> img.portrait) {
+  margin: 0;
+}
+
+.md-content:has(> p > img.portrait) > :is(h1, h2, h3, h4, h5, h6, p:not(:has(> img))) {
+  max-width: 70%;
+}
+
+/* Brand logo (![]({{logo}}){.logo}). */
+.md-content img.logo {
+  max-width: 45mm;
+  max-height: 14mm;
+  margin: 0 0 3mm;
+}
+
+/* Dark backgrounds --------------------------------------------------- */
+
+.md-face-dark,
+.md-band {
+  color: var(--band-body);
+}
+
+:is(.md-face-dark, .md-band) :is(h1, h2, h3, h4, h5, strong) {
+  color: var(--band-ink);
+}
+
+:is(.md-face-dark, .md-band) h6,
+:is(.md-face-dark, .md-band) li::marker {
+  color: var(--highlight);
+}
+
+:is(.md-face-dark, .md-band) .md-checks li {
+  color: var(--band-ink);
+}
+
+:is(.md-face-dark, .md-band) .md-checks li::before {
+  border-color: var(--highlight);
+}
+
+:is(.md-face-dark, .md-band) :is(.md-kpis, .md-steps, .md-cards) li,
+:is(.md-face-dark, .md-band) :is(.md-note, .md-warn) {
+  background: color-mix(in srgb, var(--band-ink) 8%, var(--band));
+  border-color: var(--highlight);
+}
+
+:is(.md-face-dark, .md-band) :is(.md-steps, .md-cards) li strong:first-child,
+:is(.md-face-dark, .md-band) :is(.md-title, .md-quote p, blockquote) {
+  color: var(--band-ink);
+}
+
+:is(.md-face-dark, .md-band) .md-kpis li strong:first-child {
+  color: var(--accent-soft);
+}
+
+:is(.md-face-dark, .md-band) .md-look-plain:is(.md-note, .md-warn),
+:is(.md-face-dark, .md-band) .md-look-plain:is(.md-kpis, .md-steps, .md-cards) li {
+  background: none;
+}
+
+:is(.md-face-dark, .md-band) tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--band-ink) 5%, var(--band));
+}
+
+:is(.md-face-dark, .md-band) td {
+  border-color: color-mix(in srgb, var(--band-body) 25%, var(--band));
+}

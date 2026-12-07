@@ -1,0 +1,15 @@
+# Only what the server needs: no brand, setting or secret of this machine.
+*
+!package.json
+!package-lock.json
+!bin
+!brands/default
+!docs/syntax.md
+!docs/guide
+!LICENSE
+!README.md
+!lib
+!mcp
+!profiles
+!templates
+!themes
