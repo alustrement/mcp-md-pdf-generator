@@ -178,8 +178,33 @@ test('a frontmatter never runs code', async () => {
   assert.ok(!existsSync(mark));
 });
 
+test('HTTP: copies the results to the export folder, and removes them in time', async () => {
+  const exportDir = join(dir, 'export');
+  mkdirSync(exportDir);
+  writeFileSync(join(exportDir, 'notes.md'), 'not ours');
+  await assert.rejects(startServer({ MD_PDF_TOKEN: TOKEN, MD_PDF_EXPORT_DIR: join(dir, 'nope') }), /MD_PDF_EXPORT_DIR must be an existing folder/);
+
+  const other = await startServer({ MD_PDF_TOKEN: TOKEN, MD_PDF_EXPORT_DIR: exportDir, MD_PDF_EXPORT_AS: 'inbox/', MD_PDF_EXPORT_TTL: '0.005' });
+  const client = await connect(new StreamableHTTPClientTransport(new URL(`${other.url}/mcp`), { requestInit: { headers: { authorization: `Bearer ${TOKEN}` } } }));
+  try {
+    const doc = (title) => call(client, 'generate_doc', { markdown: `---\ntitle: ${title}\n---\n\n# ${title}\n` });
+    const first = await doc('First');
+    const copied = [...first.content[0].text.matchAll(/^Copied: inbox\/(first-[0-9a-f]{8}\.pdf)$/gm)].map((m) => m[1]);
+    assert.equal(copied.length, 1, first.content[0].text);
+    assert.match(first.content[0].text, /stay 0 minutes in inbox\//);
+    assert.deepEqual(await download(links(first)[0]), readFileSync(join(exportDir, copied[0])));
+
+    await new Promise((resolve) => setTimeout(resolve, 500)); // older than the TTL
+    await doc('Second');
+    assert.deepEqual(readdirSync(exportDir).map((f) => f.replace(/[0-9a-f]{8}/, 'ID')).sort(), ['notes.md', 'second-ID.pdf']);
+  } finally {
+    await client.close();
+    other.child.kill();
+  }
+});
+
 test('builds leave no temporary file behind', () => {
-  assert.deepEqual(readdirSync(dir).filter((f) => !/^(brands|new|secret\.txt|md-pdf-files-\w+)$/.test(f)), []);
+  assert.deepEqual(readdirSync(dir).filter((f) => !/^(brands|new|export|secret\.txt|md-pdf-files-\w+)$/.test(f)), []);
 });
 
 test('HTTP: access control', async () => {

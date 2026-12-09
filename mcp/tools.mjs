@@ -56,6 +56,7 @@ const HOSTED_GUIDE = `# Hosted server
 This server has no access to the user's files. Pass the whole document in \`markdown\`. The only images available are those of the brand ({{logo}}, {{portrait}}) and data: URIs: file paths and web addresses are not loaded, \`clientLogo\` is ignored, \`brand\` and \`iccProfile\` only accept names. Results are download links that expire.`;
 
 const image = (png) => ({ type: 'image', data: png, mimeType: 'image/png' });
+const duration = (minutes) => (minutes < 120 ? `${Math.round(minutes)} minutes` : `${Math.round(minutes / 60)} hours`);
 
 /** Errors are answers the model can act on, not protocol failures. */
 const safely = (handler) => async (args) => {
@@ -104,10 +105,15 @@ export function createServer(files) {
     const { md, out } = files.prepare(args, kind);
     const job = { kind, input: md, options: { out, brand: files.brandRef(args.brand), ...options }, preview };
     const { written, warnings, sheet } = await runJob(job, { isolated: hosted });
+    const { exports } = files;
     const lines = [
       hosted ? null : `Source: ${md}`,
       ...written.map((f) => `Generated: ${files.locate(f)}`),
       hosted ? `These links work for ${files.ttlMinutes} minutes, without signing in.` : null,
+      ...(exports ? written.map((f) => `Copied: ${exports.copy(f)}`) : []),
+      exports
+        ? `The copies stay ${duration(exports.ttlMinutes)} in ${exports.as}/, where the user's other tools can reach them: to keep one, move it out of there (for example with a notes or files tool).`
+        : null,
       sheet ? `Pages: ${sheet.pages}` : null,
       ...warnings.map((w) => `Warning: ${w}`),
       sheet

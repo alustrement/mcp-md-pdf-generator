@@ -1,8 +1,9 @@
 // Where the sources and the results of the tools live.
 //   localFiles   paths chosen by the user, on their own machine (stdio)
-//   hostedFiles  one random folder per build, served for a limited time (HTTP)
+//   hostedFiles  one random folder per build, served for a limited time (HTTP), and
+//                optionally a copy of the results in a folder of the operator's choice
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 
@@ -54,8 +55,38 @@ export function localFiles() {
 }
 
 const REF = /(?:^|\/)files\/([0-9a-f-]{36})\/([a-z0-9.-]+\.(?:pdf|html))$/;
+const EXPORTED = /^[a-z0-9.-]+-[0-9a-f]{8}\.(?:pdf|html)$/;
 
-export function hostedFiles({ ttlMinutes }) {
+/**
+ * Copies of the results in a folder that outlives the download links, for the user's
+ * other tools (a notes server, a synced folder). Only results go there, never sources.
+ * Copies older than `ttlMinutes` are removed; nothing else in the folder is touched.
+ */
+function exportFolder({ dir, as, ttlMinutes }) {
+  const sweep = () => {
+    for (const name of readdirSync(dir).filter((n) => EXPORTED.test(n))) {
+      const path = join(dir, name);
+      if (Date.now() - statSync(path).mtimeMs > ttlMinutes * 60_000) rmSync(path, { force: true });
+    }
+  };
+  setInterval(sweep, 60_000).unref();
+  return {
+    as,
+    ttlMinutes,
+    /** Copies `file` of the build `id`; returns its address as seen by the other tools. */
+    copy(file, id) {
+      sweep();
+      const name = basename(file).replace(/(\.[a-z]+)$/, `-${id.slice(0, 8)}$1`);
+      const part = join(dir, `.${name}.part`); // hidden until complete
+      copyFileSync(file, part);
+      renameSync(part, join(dir, name));
+      return `${as}/${name}`;
+    },
+  };
+}
+
+/** `exports`: { dir, as, ttlMinutes } to also copy the results there (see exportFolder). */
+export function hostedFiles({ ttlMinutes, exports }) {
   const root = mkdtempSync(join(tmpdir(), 'md-pdf-files-'));
   const remove = (path) => rmSync(path, { recursive: true, force: true });
   process.on('exit', () => remove(root));
@@ -64,6 +95,7 @@ export function hostedFiles({ ttlMinutes }) {
       if (Date.now() - statSync(join(root, id)).mtimeMs > ttlMinutes * 60_000) remove(join(root, id));
     }
   }, 60_000).unref();
+  const exported = exports && exportFolder(exports);
 
   /** File behind a download address or path, or null. */
   const lookup = (ref) => {
@@ -86,6 +118,11 @@ export function hostedFiles({ ttlMinutes }) {
         return { md: `${base}.md`, out: `${base}.pdf` };
       },
       locate: (file) => `${baseUrl}/files/${basename(dirname(file))}/${basename(file)}`,
+      exports: exported && {
+        as: exported.as,
+        ttlMinutes: exported.ttlMinutes,
+        copy: (file) => exported.copy(file, basename(dirname(file))),
+      },
       find(ref) {
         const file = lookup(ref);
         if (!file) throw new Error(`Unknown or expired file: ${ref} (files are kept ${ttlMinutes} minutes)`);

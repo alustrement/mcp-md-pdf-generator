@@ -2,11 +2,12 @@
 // `mcp-md-pdf-generator serve`:
 //   POST /mcp              the protocol, behind a bearer token
 //   GET  /files/<id>/<f>   generated files, at an unguessable address, for a limited time
+//                          (and a copy in MD_PDF_EXPORT_DIR, if set, for the user's other tools)
 //   GET  /health
 // The Markdown received here is never trusted: builds are isolated from the files of
 // the machine and from the network.
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { createReadStream, statSync } from 'node:fs';
+import { accessSync, constants, createReadStream, statSync } from 'node:fs';
 import { createServer as createHttpServer } from 'node:http';
 import { basename } from 'node:path';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -35,7 +36,21 @@ function settings(env) {
       'This server would be reachable without authentication: set MD_PDF_TOKEN to a long random value, or MD_PDF_AUTH=none if a proxy in front of it already checks access.'
     );
   }
-  return { host, port, ttlMinutes, token, publicUrl, publicHost, exposed };
+  return { host, port, ttlMinutes, token, publicUrl, publicHost, exposed, exports: exportSettings(env) };
+}
+
+function exportSettings(env) {
+  const dir = env.MD_PDF_EXPORT_DIR;
+  if (!dir) return undefined;
+  const ttlMinutes = Number(env.MD_PDF_EXPORT_TTL || 1440);
+  if (!(ttlMinutes > 0)) throw new Error(`Invalid MD_PDF_EXPORT_TTL: ${env.MD_PDF_EXPORT_TTL} (expected: minutes)`);
+  try {
+    if (!statSync(dir).isDirectory()) throw new Error('not a folder');
+    accessSync(dir, constants.W_OK);
+  } catch (e) {
+    throw new Error(`MD_PDF_EXPORT_DIR must be an existing folder this server can write to: ${dir} (${e.code ?? e.message})`);
+  }
+  return { dir, as: (env.MD_PDF_EXPORT_AS || 'exports').replace(/\/+$/, ''), ttlMinutes };
 }
 
 const digest = (s) => createHash('sha256').update(s).digest();
@@ -43,10 +58,10 @@ const digest = (s) => createHash('sha256').update(s).digest();
 /** Starts the server; resolves once it listens. */
 export async function serve(env = process.env) {
   if (process.platform === 'win32') throw new Error('The HTTP server needs Linux or macOS: on Windows, use its Docker image');
-  const { host, port, ttlMinutes, token, publicUrl, publicHost, exposed } = settings(env);
+  const { host, port, ttlMinutes, token, publicUrl, publicHost, exposed, exports } = settings(env);
   loadBrand(); // a wrong default brand must be noticed now, not by the first user
   await chromePath();
-  const files = hostedFiles({ ttlMinutes });
+  const files = hostedFiles({ ttlMinutes, exports });
 
   const authorized = (req) => {
     if (!token) return true;

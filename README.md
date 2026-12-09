@@ -163,7 +163,12 @@ Clients send the Markdown and receive download links, which expire.
 | `MD_PDF_BRANDS_DIR`, `MD_PDF_BRAND` | folder of the brands, and default one | none (`/brands` in Docker), neutral theme |
 | `MD_PDF_FILE_TTL` | how long generated files are kept, in minutes | `60` |
 | `MD_PDF_MAX_JOBS` | simultaneous builds | `2` |
+| `MD_PDF_EXPORT_DIR` | existing folder where each generated PDF or HTML is also copied, as `<name>-<id>.pdf` (never the Markdown) | none |
+| `MD_PDF_EXPORT_AS` | name of that folder in the answers of the tools, as the user's other tools see it | `exports` |
+| `MD_PDF_EXPORT_TTL` | how long the copies are kept, in minutes | `1440` |
 | `MD_PDF_AUTH=none` | no token, when a proxy in front of the server already checks access | |
+
+**Keeping the files.** Download links expire, and a client often cannot pass a file from one tool to another. `MD_PDF_EXPORT_DIR` gives the results to the user's other tools: mount a folder that a notes or files MCP server also sees, and the model moves the copy it wants to keep where it belongs. Only the copies made by the server are removed from that folder.
 
 What to know before opening it to others:
 
