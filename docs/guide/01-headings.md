@@ -7,7 +7,7 @@ aliases: [eyebrow, titles]
 look: [headingWeight, headingSpacing, headingCase, eyebrow]
 ---
 
-`#` opens a chapter, `##` a section, `###` a subheading. `######` is an eyebrow: a few words above a heading that give its context.
+`#` opens a chapter, `##` a section, `###` a subheading. `######` is an eyebrow: a few words above a heading that give its context. To open a page with a large title, an introduction and a photo, see *hero*.
 
 ````markdown
 ###### Our method

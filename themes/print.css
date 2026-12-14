@@ -90,8 +90,21 @@ html {
   margin: 0 0 3mm;
 }
 
+/* Sections: 1.45 times the text (16 pt on A4). */
 .md-content h2 {
+  font-size: 15.25pt;
   margin: 4mm 0 2mm;
+}
+
+/* Title of a hero block: between # and ## (25 pt on A4). */
+.md-content .md-hero .md-hero-title {
+  font-size: min(24pt, calc(min(var(--trim-w) * 0.075, var(--trim-h) * 0.09, 14mm) * 0.82 / var(--zoom)));
+}
+
+/* A portrait in a hero block stays in its place, beside the text. */
+.md-content .md-hero img.portrait {
+  position: static;
+  width: 100%;
 }
 
 .md-content h3 {

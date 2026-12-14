@@ -624,6 +624,52 @@ td strong {
   content: none;
 }
 
+/* Hero (::: hero): title, introduction and an image beside them, on the right or on
+   the left (image=left); width=… sets the share of the image. The title sits between
+   # and ## in size, the first paragraph after it is a little larger. */
+.md-hero {
+  --hero-media: 28%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--hero-media);
+  gap: 8mm;
+  align-items: end;
+  margin: 0 0 6mm;
+}
+
+.md-hero:not(:has(> .md-hero-media)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.md-hero-left {
+  grid-template-columns: var(--hero-media) minmax(0, 1fr);
+}
+
+.md-hero-left > .md-hero-media {
+  order: -1;
+}
+
+:is(.md-hero-text, .md-hero-media) > :last-child {
+  margin-bottom: 0;
+}
+
+.md-hero-media img {
+  width: 100%;
+  margin: 0;
+}
+
+.md-hero .md-hero-title {
+  font-size: 20pt;
+  font-weight: var(--heading-strong);
+  line-height: 1.06;
+  letter-spacing: calc(-0.03em * var(--tight));
+  margin: 0 0 3.5mm;
+}
+
+.md-hero-title + p {
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
 /* QR code (::: qr https://…): on a light tile, readable on any background, with its
    caption below. --qr-size: width of the tile, --qr-ink: color of the modules. */
 .md-qr {

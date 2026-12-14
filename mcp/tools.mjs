@@ -128,7 +128,7 @@ export function createServer(files) {
     {
       title: 'Syntax guide and brand guidelines',
       description:
-        "Markdown syntax and template conventions (::: note/key/kpis/steps/cards/checks/cols/qr blocks, item feet under ***, :name: pictograms, document frontmatter, slide classes), followed by the brand's editorial guidelines. Read it before writing a document or a slide deck.",
+        "Markdown syntax and template conventions (::: note/key/hero/kpis/steps/cards/checks/cols/qr blocks, item feet under ***, :name: pictograms, document frontmatter, slide classes), followed by the brand's editorial guidelines. Read it before writing a document or a slide deck.",
       inputSchema: { brand },
       annotations: { readOnlyHint: true },
     },

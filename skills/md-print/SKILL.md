@@ -30,7 +30,7 @@ Write the piece in the user's language, or the one they ask for. Set `lang` in t
    - explain the consequence in one sentence: bright colors look duller in CMYK, and the PDF for screens stays in RGB either way.
 
    If the user cannot answer now, do not block: generate in RGB, say so, and offer the CMYK version as the next step. If they always use the same print shop, offer to save its settings under `print` in the brand.
-5. **Write the Markdown**: one `face` block per side, one idea per face, very little text. Do not rewrite the user's source file without their agreement: create a new file (`name.print.md`) next to it.
+5. **Write the Markdown**: one `face` block per side, one idea per face, very little text. A flyer or a brochure opens well with a `hero` block (title, introduction, photo); `::: qr` puts an address within reach of a phone. Do not rewrite the user's source file without their agreement: create a new file (`name.print.md`) next to it.
 6. **Generate**:
 
    ```bash

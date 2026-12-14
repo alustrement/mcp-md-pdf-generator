@@ -56,6 +56,7 @@ A block opens with `::: name` and closes with `:::`. To nest blocks, the parent 
 | `::: warn Title` | point of attention | free text |
 | `::: key Title` | dark panel: key message | free text |
 | `::: quote Author` | pull quote, author below | one paragraph |
+| `::: hero` | title, introduction and image side by side (opening of a page) | `######` eyebrow, a heading, a paragraph, an image `![](…)` |
 | `::: kpis` | key figures as cards | list `- **42%** label` |
 | `::: steps` | numbered steps | list `1. **Title** description` |
 | `::: cards` | cards (offers, options) | list `- **Title** description` |
@@ -91,6 +92,8 @@ Options go in braces at the end of the opening line, after the title if there is
 |---|---|---|
 | `cols=2` | `kpis`, `steps`, `cards` | items per row, 1 to 6 (default: automatic) |
 | `widths=1:2` | `cols` | proportions of the columns (default: equal) |
+| `image=left` | `hero` | image on the left (default: right) |
+| `width=35%` | `hero` | share of the image (default: 28 %) |
 | `size=30mm` | `qr` | width of the code (default: 24 mm, 200 px on slides) |
 | `color=accent` | `qr` | color of the modules: `ink` (default), `body`, `accent`, `accentDark`, `band` |
 | `logo=:name:` or `logo={{logo}}` | `qr` | pictogram or image in the middle of the code |

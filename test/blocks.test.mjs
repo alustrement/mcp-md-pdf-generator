@@ -122,3 +122,45 @@ test('::: qr: options, caption and logo image', () => {
   assert.match(image, /<img src="data:image\/png;base64,AAAA" alt="" class="md-qr-logo" style="width: \d+(\.\d+)?%"><\/div>\n<\/div>\n$/);
   assert.throws(() => render('::: qr\n:::\n'), /missing text/);
 });
+
+// Hero ------------------------------------------------------------------------
+
+const HERO = `::: hero {image=left width=30%}
+###### Our method
+# A ==clear== method
+
+The introduction.
+
+![Portrait](data:image/png;base64,AAAA){.shape-leaf}
+:::
+`;
+
+test('::: hero: the image goes beside the text, the first heading is the title', () => {
+  const html = render(HERO);
+  assert.match(html, /^<div class="md-block md-hero md-hero-left" style="--hero-media: 30%">\n<div class="md-hero-text">\n<h6[^>]*>Our method<\/h6>\n<h1 class="md-hero-title"[^>]*>/);
+  assert.match(html, /<p>The introduction.<\/p>\n<\/div>\n<div class="md-hero-media">\n<p><img src="data:image\/png;base64,AAAA" alt="Portrait" class="shape-leaf"><\/p>\n<\/div>\n<\/div>\n$/);
+  assert.doesNotMatch(render('::: hero\n## No image\n\nText.\n:::\n'), /md-hero-media/);
+});
+
+test('documents: the title of a hero is neither numbered nor in the contents', async () => {
+  const { parseBody } = await import('../lib/doc.mjs');
+  const md = createMd('en', ROOT, look);
+  const body = parseBody(md, `${HERO}\n# Context\n\n## Detail\n\n# Approach\n`, {}, look);
+  assert.deepEqual(body.headings.map((h) => [h.lvl, h.label]), [[1, '1'], [2, '1.1'], [1, '2']]);
+  assert.match(body.html, /<h1 class="md-hero-title"[^>]*>A <mark>clear<\/mark> method<\/h1>/);
+});
+
+test('print: on A4, the title of a hero sits between # and ##', async () => {
+  const brand = loadBrand({ ref: 'default' });
+  const css = [tokens(brand), ...['doc', 'print'].map((k) => readFileSync(join(ROOT, `themes/${k}.css`), 'utf8')), lookCss(brand.look, 'print')].join('\n');
+  const vars = '--trim-w: 210mm; --trim-h: 297mm; --zoom: 1.0476;';
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    await page.setContent(`<!doctype html><style>${css} :root { ${vars} }</style><main class="md-content"><h1>A</h1>${render(HERO)}<h2>B</h2></main>`);
+    const pt = await page.evaluate(() => ['h1', '.md-hero-title', 'h2'].map((s) => (parseFloat(getComputedStyle(document.querySelector(s)).fontSize) * 0.75 * 1.0476).toFixed(1)));
+    assert.deepEqual(pt.map(Number).map(Math.round), [40, 25, 16]);
+  } finally {
+    await browser.close();
+  }
+});
