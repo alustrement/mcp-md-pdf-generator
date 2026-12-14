@@ -170,6 +170,11 @@ html {
   max-width: 70%;
 }
 
+/* QR code: the size asked for is the size on paper, whatever the scale of the text. */
+.md-content .md-qr-code {
+  width: calc(var(--qr-size) / var(--zoom));
+}
+
 /* Brand logo (![]({{logo}}){.logo}). */
 .md-content img.logo {
   max-width: 45mm;

@@ -87,3 +87,38 @@ for (const kind of ['doc', 'slides']) {
     }
   });
 }
+
+// QR codes ------------------------------------------------------------------
+
+/** Text read back from the SVG of a code, drawn in black on white. */
+async function decode(svg, px = 400) {
+  const { createCanvas, loadImage } = await import('@napi-rs/canvas');
+  const jsQR = (await import('jsqr')).default;
+  const sized = svg.replace('<svg class="md-qr-svg"', `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}"`);
+  const canvas = createCanvas(px, px);
+  const g = canvas.getContext('2d');
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, px, px);
+  g.drawImage(await loadImage(Buffer.from(sized)), 0, 0, px, px);
+  return jsQR(g.getImageData(0, 0, px, px).data, px, px)?.data;
+}
+
+test('::: qr draws a code that reads back as its text, with or without a logo', async () => {
+  const { qrSvg, qrIcon } = await import('../lib/qr.mjs');
+  for (const text of ['https://example.com/rendez-vous?a=1&b=2', 'Café, crème brûlée', 'x'.repeat(300)]) {
+    assert.equal(await decode(qrSvg(text).svg), text);
+    assert.equal(await decode(qrSvg(text, { icon: qrIcon(':calendar_month:', 'outlined') }).svg), text);
+    assert.equal(await decode(qrSvg(text, { logo: true }).svg), text);
+  }
+  assert.throws(() => qrSvg('x'.repeat(3000)), /too long/);
+  assert.throws(() => qrIcon(':no_such_symbol:', 'outlined'), /unknown pictogram/);
+});
+
+test('::: qr: options, caption and logo image', () => {
+  const html = render('::: qr https://example.com {size=30mm color=accentDark logo=:star:}\n**Book** a call\n:::\n');
+  assert.match(html, /^<div class="md-block md-qr" style="--qr-size: 30mm; --qr-ink: var\(--accent-dark\)">\n<div class="md-qr-code"><svg class="md-qr-svg"/);
+  assert.match(html, /<\/svg><\/svg><\/div>\n<div class="md-qr-caption">\n<p><strong>Book<\/strong> a call<\/p>\n<\/div>\n<\/div>\n$/);
+  const image = render('::: qr https://example.com {logo="data:image/png;base64,AAAA"}\n:::\n');
+  assert.match(image, /<img src="data:image\/png;base64,AAAA" alt="" class="md-qr-logo" style="width: \d+(\.\d+)?%"><\/div>\n<\/div>\n$/);
+  assert.throws(() => render('::: qr\n:::\n'), /missing text/);
+});

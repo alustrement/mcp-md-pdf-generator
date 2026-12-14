@@ -41,6 +41,10 @@
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
     "puppeteer-core": "^25.18.1",
+    "qrcode-generator": "^2.0.4",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0"
   }
 }

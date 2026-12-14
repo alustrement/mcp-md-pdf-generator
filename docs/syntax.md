@@ -61,6 +61,7 @@ A block opens with `::: name` and closes with `:::`. To nest blocks, the parent 
 | `::: cards` | cards (offers, options) | list `- **Title** description` |
 | `::: checks` | checklist (deliverables, benefits) | plain list |
 | `::::: cols` + `:::: col` | equal columns (2 to 4) | one `:::: col` per column |
+| `::: qr https://…` | QR code of the text after `qr` | its caption (optional) |
 | `::: center` | centered content | free |
 | `::: small` | smaller text | free |
 
@@ -90,6 +91,9 @@ Options go in braces at the end of the opening line, after the title if there is
 |---|---|---|
 | `cols=2` | `kpis`, `steps`, `cards` | items per row, 1 to 6 (default: automatic) |
 | `widths=1:2` | `cols` | proportions of the columns (default: equal) |
+| `size=30mm` | `qr` | width of the code (default: 24 mm, 200 px on slides) |
+| `color=accent` | `qr` | color of the modules: `ink` (default), `body`, `accent`, `accentDark`, `band` |
+| `logo=:name:` or `logo={{logo}}` | `qr` | pictogram or image in the middle of the code |
 | `foot="You get"` | `kpis`, `steps`, `cards`, `cols` | label above the foot of each item (after `***`) |
 | `look=rule`, `outline`, `filled` or `plain` | `note`, `warn`, `kpis`, `steps`, `cards` | frame of this block only |
 | `.my-class` | all | CSS class, for the stylesheet of the brand |

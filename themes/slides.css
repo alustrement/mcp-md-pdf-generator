@@ -609,6 +609,58 @@ section::after {
   content: none;
 }
 
+/* QR code (::: qr https://…): on a light tile, readable on any background, with its
+   caption below. --qr-size: width of the tile, --qr-ink: color of the modules. */
+.md-qr {
+  --qr-size: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 22px;
+  break-inside: avoid;
+}
+
+.md-qr-code {
+  position: relative;
+  width: var(--qr-size);
+  background: var(--card);
+  border-radius: calc(14px * var(--r));
+}
+
+.md-qr-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--qr-ink, var(--ink));
+}
+
+.md-qr-code img.md-qr-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+.md-qr-caption {
+  max-width: calc(var(--qr-size) * 1.7);
+  margin-top: 10px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.md-qr-caption > * {
+  margin: 0;
+}
+
+.md-center > .md-qr {
+  margin-inline: auto;
+}
+
 .md-checks li {
   position: relative;
   padding-left: 40px;
