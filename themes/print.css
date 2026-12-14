@@ -122,6 +122,15 @@ html {
   margin: 0 0 2mm;
 }
 
+/* An eyebrow opens a section: as much space above it as above a ## alone. */
+.md-content h6 {
+  margin-top: 4mm;
+}
+
+.md-content h6:first-child {
+  margin-top: 0;
+}
+
 .md-content .md-small {
   font-size: max(8.5pt, calc(6pt / var(--zoom)));
 }
