@@ -146,11 +146,19 @@ a {
   text-underline-offset: 1.5pt;
 }
 
+/* ==Highlight==: a thin underline in running text; the thick stroke (or the marker
+   pen of look.highlight) is kept for headings and block titles. */
 mark {
   color: inherit;
   background: none;
   text-decoration: underline;
   text-decoration-color: var(--highlight);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: auto;
+}
+
+:is(h1, h2, h3, h4, h5, h6, .md-title) mark {
   text-decoration-thickness: 0.34em;
   text-underline-offset: -0.2em;
   text-decoration-skip-ink: none;

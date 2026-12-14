@@ -132,7 +132,7 @@ look:
 | `headingSpacing` | letter spacing of headings | `tight` (tight), `normal` (as designed by the font), `wide` (wide) |
 | `headingCase` | case of headings | `none` (as written), `uppercase` (capitals) |
 | `eyebrow` | small text above headings (######) and labels | `uppercase` (spaced capitals), `plain` (as written) |
-| `highlight` | ==highlighted== text | `underline` (thick underline), `marker` (marker pen), `text` (colored text) |
+| `highlight` | ==highlighted== text in headings; in running text, a thin underline | `underline` (thick underline), `marker` (marker pen), `text` (colored text, everywhere) |
 | `notes` | note and warn blocks | `rule` (colored rule on one side), `outline` (thin border), `filled` (tinted background), `plain` (no frame) |
 | `kpis` | kpis blocks | `rule` (colored rule on one side), `outline` (thin border), `filled` (tinted background), `plain` (no frame) |
 | `steps` | steps blocks | `rule` (colored rule on one side), `outline` (thin border), `filled` (tinted background), `plain` (no frame) |
