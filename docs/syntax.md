@@ -92,6 +92,19 @@ Options go in braces at the end of the opening line, after the title if there is
 :::::
 ```
 
+## Pictograms
+
+`:name:` draws a symbol of [Material Symbols](https://fonts.google.com/icons) the size of the text, in the accent color: any name from that library, written as on the site in lowercase with underscores (`:rocket_launch:`, `:groups:`, `:shield:`). `:name-fill:` gives the filled version (`:star-fill:`). The style (outlined, rounded or sharp) comes from the brand: `look.icons`.
+
+Just before the **bold** title of a `kpis`, `steps` or `cards` item, the symbol becomes a round badge above the title; it also fits in a block title (`::: note :info: Good to know`). A name that does not exist stays as written (in slides, emoji codes such as `:smile:` still give an emoji).
+
+```markdown
+::: cards
+- :groups: **Training** Your team at ease with the new tools.
+- :shield: **Security** Your data stays with you.
+:::
+```
+
 ## Other elements
 
 - **Tables**: align amounts to the right (`---:`).
@@ -128,6 +141,7 @@ look:
 | `cover` | cover page and title slide | `band` (light, with a dark band at the bottom), `plain` (light, with a thin line), `dark` (dark all over) |
 | `markers` | small decorative dots | `round` (round), `square` (square), `none` (none (bullets stay)) |
 | `numbers` | chapter and step numbers | `padded` (01, 02), `plain` (1, 2) |
+| `icons` | style of the pictograms (Material Symbols) | `outlined` (outlined), `rounded` (rounded), `sharp` (sharp) |
 
 ## Documents (`mcp-md-pdf-generator doc`)
 

@@ -20,12 +20,12 @@ const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 
 const STEPS = {
   doc: `1. Call get_guide (with the brand, if one is specified) and follow its conventions and editorial guidelines. Use blocks sparingly.
-2. Settle the names and contact details (see below), then write the full Markdown with a frontmatter: title, eyebrow (document type), client, subtitle; confidential and contact for a client document; lang if it differs from the brand's.
+2. Settle the names and contact details (see below), then write the full Markdown with a frontmatter: title, eyebrow (document type), client, subtitle; confidential and contact for a client document; lang if it differs from the brand's. A Material Symbols pictogram (:name:, see Pictograms in the guide) before the titles of a block's items helps tell them apart: on every item or none.
 3. Call generate_doc with markdown (or source if a file already exists), and output if a location was requested.
 4. Examine the returned preview: headings stranded at the bottom of a page, nearly empty pages, unreadable tables or diagrams. Fix and regenerate.
 5. Give the path of the PDF and list what the user still has to fill in.`,
   slides: `1. Call get_guide (with the brand, if one is specified): Blocks and Slides sections, editorial guidelines.
-2. Build the storyline: cover, situation, one chapter per part, content (kpis, steps, cards, cols + checks, table on tint), statement for the main message, end with the contact details. One idea per slide, 5 bullets at most.
+2. Build the storyline: cover, situation, one chapter per part, content (kpis, steps, cards, cols + checks, table on tint; a Material Symbols pictogram :name: before the card titles helps tell them apart), statement for the main message, end with the contact details. One idea per slide, 5 bullets at most.
 3. Write the Markdown (slides separated by ---, <!-- _class: … --> at the top of a slide, ![]({{portrait}}){.portrait} on cover and end if the brand has a photo).
 4. Call generate_slides with markdown (or source).
 5. Examine the preview: text cut off or touching the footer (split the slide, or use the dense class), empty slide (middle or statement). Fix and regenerate.
@@ -128,7 +128,7 @@ export function createServer(files) {
     {
       title: 'Syntax guide and brand guidelines',
       description:
-        "Markdown syntax and template conventions (::: note/key/kpis/steps/cards/checks/cols blocks, document frontmatter, slide classes), followed by the brand's editorial guidelines. Read it before writing a document or a slide deck.",
+        "Markdown syntax and template conventions (::: note/key/kpis/steps/cards/checks/cols blocks, :name: pictograms, document frontmatter, slide classes), followed by the brand's editorial guidelines. Read it before writing a document or a slide deck.",
       inputSchema: { brand },
       annotations: { readOnlyHint: true },
     },
@@ -144,7 +144,7 @@ export function createServer(files) {
     {
       title: 'Interactive cheat sheet',
       description:
-        'Helps the user with the syntax. Without arguments: the list of topics. With `topic` (a topic, a block name such as "cards", or a word such as "contact" or "look"): explanation, example to copy, options, and an image of the result in the brand’s look. With `markdown`: an image of that Markdown, to show a variation or try something, without creating a file. Use it whenever the user asks how to write, lay out or restyle something.',
+        'Helps the user with the syntax. Without arguments: the list of topics. With `topic` (a topic, a block name such as "cards", or a word such as "contact", "icons" or "look"): explanation, example to copy, options, and an image of the result in the brand’s look. With `markdown`: an image of that Markdown, to show a variation or try something, without creating a file. Use it whenever the user asks how to write, lay out or restyle something.',
       inputSchema: {
         topic: z.string().optional().describe('Topic to explain. Leave out for the list.'),
         markdown: z.string().optional().describe('Markdown to render instead of the example of the topic.'),

@@ -84,7 +84,7 @@ Only `schema` is required.
 
 From the simplest to the most flexible:
 
-1. **`look`** in `brand.json`: corners, weight and case of headings, highlight, frame of notes, figures, steps and cards, tables, cover page, numbers. [All the options](docs/syntax.md#look). One document can differ with `look` in its frontmatter.
+1. **`look`** in `brand.json`: corners, weight and case of headings, highlight, frame of notes, figures, steps and cards, tables, cover page, numbers, style of the pictograms. [All the options](docs/syntax.md#look). One document can differ with `look` in its frontmatter.
 2. **Options of a block**: `::: cards {cols=2 look=filled}`, `::::: cols {widths=1:2}`.
 3. **CSS of the brand**: `doc.css`, `slides.css` and `print.css` are loaded last and can change everything. Every block has a class (`.md-cards`, `.md-note`…), `{.my-class}` adds yours, and `.cover-decor` (cover page) and `.md-decor` (print pieces) are empty elements meant for decoration. Use the variables of the brand (`var(--accent)`, `var(--r)` for the corners…) rather than fixed values.
 
@@ -194,6 +194,7 @@ What to know before opening it to others:
 | `lib/formats.mjs` | built-in, brand and custom page formats |
 | `lib/slides.mjs`, `lib/marp-engine.mjs` | Marp CLI call with the theme and the extensions |
 | `lib/markdown.mjs` | `::: note`, `::: kpis`… blocks, shared by every output |
+| `lib/icons.mjs` | `:name:` pictograms ([Material Symbols](https://fonts.google.com/icons)) |
 | `lib/mermaid.mjs` | diagrams pre-rendered to SVG in the brand colors |
 | `templates/` | complete examples, also used by `mcp-md-pdf-generator new` |
 | `lib/look.mjs` | options of the look and their CSS |
@@ -219,5 +220,7 @@ What to know before opening it to others:
 ## License
 
 [AGPL-3.0-or-later](LICENSE): if you distribute a modified version or offer it as an online service, you must share its source code. Your brands and the files you generate are yours.
+
+Pictograms are [Material Symbols](https://fonts.google.com/icons) by Google, under the Apache-2.0 license.
 
 CMYK conversion uses [Ghostscript](https://www.ghostscript.com), through [@okathira/ghostpdl-wasm](https://github.com/okathira/ghostpdl-wasm), under the AGPL-3.0 license. Its terms apply when you redistribute this tool or offer it as an online service. The color profiles are described in [profiles/README.md](profiles/README.md).

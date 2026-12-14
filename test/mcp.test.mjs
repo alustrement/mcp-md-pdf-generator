@@ -124,6 +124,14 @@ test('HTTP: interactive cheat sheet', async () => {
   assert.equal(own.content[1].type, 'image');
   assert.match((await call(remote, 'show_syntax', { topic: 'nothing' })).content[0].text, /Unknown topic/);
   assert.ok((await call(remote, 'show_syntax', { topic: 'cards', brand: `${dir}/brands/acme` })).isError);
+  const icons = await call(remote, 'show_syntax', { topic: 'material', brand: 'default' });
+  assert.deepEqual(icons.content.map((c) => c.type), ['text', 'image']);
+  assert.match(icons.content[0].text, /^# Pictograms\n[\s\S]*Material Symbols[\s\S]*- :groups: \*\*Training\*\*/);
+  assert.match(icons.content[0].text, /- `icons`, .*`outlined` .*`rounded` .*`sharp` .*Here: `outlined`\./);
+  const symbol = await call(remote, 'show_syntax', { markdown: '::: cards\n- :rocket_launch: **Launch** Soon.\n:::' });
+  assert.deepEqual(symbol.content.map((c) => c.type), ['image']);
+  assert.match((await call(remote, 'get_guide', {})).content[0].text, /## Pictograms\n\n`:name:`.*Material Symbols/);
+  assert.match((await remote.getPrompt({ name: 'md-doc', arguments: { topic: 'a report' } })).messages[0].content.text, /Material Symbols pictogram/);
   assert.match((await remote.getPrompt({ name: 'md-help', arguments: {} })).messages[0].content.text, /show_syntax/);
   assert.match(remote.getInstructions(), /Never guess/);
 });

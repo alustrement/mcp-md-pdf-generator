@@ -28,7 +28,7 @@ Write the slides in the user's language, or the one they ask for. Set `lang` in 
    1. `cover`;
    2. situation (`kpis` if there are figures);
    3. one `chapter` per part;
-   4. content (`steps`, `cards`, `cols` + `checks`, table on `tint`);
+   4. content (`steps`, `cards`, `cols` + `checks`, table on `tint`; a Material Symbols pictogram `:name:` before the card titles helps tell them apart);
    5. `statement` for the main message;
    6. `end` with the contact details.
 

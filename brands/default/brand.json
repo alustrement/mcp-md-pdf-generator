@@ -59,6 +59,7 @@
     "tables": "lines",
     "cover": "plain",
     "markers": "none",
-    "numbers": "plain"
+    "numbers": "plain",
+    "icons": "outlined"
   }
 }

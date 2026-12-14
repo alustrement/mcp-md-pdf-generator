@@ -215,6 +215,14 @@ html {
   color: var(--accent-soft);
 }
 
+:is(.md-face-dark, .md-band, .md-key) .md-icon {
+  color: var(--accent-soft);
+}
+
+:is(.md-face-dark, .md-band) :is(.md-kpis, .md-steps, .md-cards) li strong:first-child > .md-icon:first-child {
+  background: color-mix(in srgb, var(--band-ink) 10%, transparent);
+}
+
 :is(.md-face-dark, .md-band) .md-look-plain:is(.md-note, .md-warn),
 :is(.md-face-dark, .md-band) .md-look-plain:is(.md-kpis, .md-steps, .md-cards) li {
   background: none;

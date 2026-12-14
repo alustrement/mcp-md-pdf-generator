@@ -25,6 +25,7 @@
   "dependencies": {
     "@marp-team/marp-cli": "^4.5.1",
     "@marp-team/marp-core": "^4.4.0",
+    "@material-symbols/svg-400": "^0.51.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@napi-rs/canvas": "^1.2.1",
     "@okathira/ghostpdl-wasm": "^1.1.0",

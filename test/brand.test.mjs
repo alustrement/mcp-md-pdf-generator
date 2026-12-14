@@ -9,6 +9,7 @@ import { buildDoc } from '../lib/doc.mjs';
 import { parseSource } from '../lib/frontmatter.mjs';
 import { findTopic, renderExample, topics } from '../lib/guide.mjs';
 import { LOOK } from '../lib/look.mjs';
+import { iconPaths } from '../lib/icons.mjs';
 import { BLOCKS, createMd } from '../lib/markdown.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'md-pdf-brand-test-'));
@@ -92,4 +93,15 @@ test('the reference lists every look option and value', () => {
     assert.ok(row, key);
     for (const value of Object.keys(values)) assert.ok(row.includes(`\`${value}\``), `${key}: ${value}`);
   }
+});
+
+test('pictograms: any Material Symbol, in the style of the brand, moved into the title of an item', () => {
+  const md = createMd('en', dir, { ...loadBrand({ ref: 'default' }).look, icons: 'rounded' });
+  const html = md.render('::: cards\n- :shield: **Security** Your data.\n:::\n\nAt 10:30:00, :nothing: and a:star: stay; :rocket_launch: and :star-fill: do not.\n');
+  assert.match(html, /<li><strong><span class="md-icon md-icon-shield" aria-hidden="true"><svg viewBox="0 -960 960 960" fill="currentColor"><path d="[^"]+"\/><\/svg><\/span>Security<\/strong> Your data\.<\/li>/);
+  assert.match(html, /At 10:30:00, :nothing: and a:star: stay; <span class="md-icon md-icon-rocket_launch".*<span class="md-icon md-icon-star-fill"/);
+  assert.equal(html.match(/md-icon-shield[\s\S]*?<path d="([^"]+)"/)[1], iconPaths('shield', 'rounded').match(/d="([^"]+)"/)[1]);
+  assert.notEqual(iconPaths('shield', 'rounded'), iconPaths('shield', 'sharp'));
+  assert.equal(iconPaths('../package', 'rounded'), undefined);
+  assert.match(md.renderInline(':info: Good to know'), /^<span class="md-icon md-icon-info".*<\/span> Good to know$/);
 });

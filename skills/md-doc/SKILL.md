@@ -26,7 +26,7 @@ Write the document in the user's language, or the one they ask for. Set `lang` i
    - In the report, list the details used and where they come from, so that the user can correct them.
 4. **Prepare the Markdown** following the guide:
    - frontmatter: `title`, `eyebrow` (document type), `client`, `subtitle` if relevant, `confidential` and `contact` for a client document;
-   - structure: clear headings; `kpis`, `steps`, `cards`, `checks`, `key` blocks where they make the message easier to read, without overusing them.
+   - structure: clear headings; `kpis`, `steps`, `cards`, `checks`, `key` blocks where they make the message easier to read, without overusing them; a Material Symbols pictogram (`:name:`, any name from fonts.google.com/icons) before the titles of a block's items when it helps tell them apart, on every item or none.
 
    Never rewrite the user's source file without their agreement. If a frontmatter has to be added or the content restructured, suggest the change or write a copy next to it (`name.doc.md`). A new document goes in the current folder, or where the user says.
 5. **Generate**:

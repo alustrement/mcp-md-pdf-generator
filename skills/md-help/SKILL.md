@@ -1,6 +1,6 @@
 ---
 name: md-help
-description: Interactive cheat sheet of the Markdown syntax used by md-doc, md-slides and md-print (blocks, columns, tables, diagrams, cover pages, slide layouts, contact details, look), with the code to copy and an image of the result. Use it when the user asks how to write, lay out or restyle something in these documents, what is possible, or when the user types /md-help.
+description: Interactive cheat sheet of the Markdown syntax used by md-doc, md-slides and md-print (blocks, pictograms, columns, tables, diagrams, cover pages, slide layouts, contact details, look), with the code to copy and an image of the result. Use it when the user asks how to write, lay out or restyle something in these documents, what is possible, or when the user types /md-help.
 argument-hint: [topic or question]
 allowed-tools: Read, Write, Bash(mcp-md-pdf-generator *)
 ---
