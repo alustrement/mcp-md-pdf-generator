@@ -66,12 +66,31 @@ A block opens with `::: name` and closes with `:::`. To nest blocks, the parent 
 
 In `kpis`, `steps` and `cards`, each item **starts** with the `**bold**` text used as its figure or title. Aim for 3 to 4 items, 5 at most.
 
+**Item foot**: in an item of `kpis`, `steps` or `cards`, or in a `col`, a `***` rule, indented like the text of the item, separates the body from the foot. The foot stays at the bottom after a thin line, and the feet of a row start at the same height. `foot="You get"` labels every foot; a `######` at the start of a foot replaces the label. An item can hold paragraphs, lists and blocks (the parent then takes more colons). Never `---` there: it separates slides.
+
+```markdown
+:::: steps {cols=3 foot="You get"}
+1. **Listen** Interviews with staff and visitors.
+
+   ***
+   A summary of the needs.
+2. **Design** Two layouts, tested on site.
+
+   ***
+   ::: checks
+   - Plans
+   - Budget
+   :::
+::::
+```
+
 Options go in braces at the end of the opening line, after the title if there is one: `::: cards {cols=2 look=filled}`.
 
 | Option | Blocks | Effect |
 |---|---|---|
 | `cols=2` | `kpis`, `steps`, `cards` | items per row, 1 to 6 (default: automatic) |
 | `widths=1:2` | `cols` | proportions of the columns (default: equal) |
+| `foot="You get"` | `kpis`, `steps`, `cards`, `cols` | label above the foot of each item (after `***`) |
 | `look=rule`, `outline`, `filled` or `plain` | `note`, `warn`, `kpis`, `steps`, `cards` | frame of this block only |
 | `.my-class` | all | CSS class, for the stylesheet of the brand |
 

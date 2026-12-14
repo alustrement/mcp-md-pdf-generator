@@ -7,7 +7,7 @@ aliases: [options, offers]
 look: [cards, corners]
 ---
 
-A list where each item **starts** with its title in bold. Like every block with items, it accepts `{cols=2}` and its own look: `{look=filled}`.
+A list where each item **starts** with its title in bold. Like every block with items, it accepts `{cols=2}`, its own look: `{look=filled}`, and a foot under `***` (see *foot*).
 
 ````markdown
 ::: cards {cols=2}

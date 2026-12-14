@@ -92,7 +92,8 @@ main h5 {
 }
 
 /* Eyebrow (###### in Markdown): the question the heading answers. */
-h6 {
+h6,
+.md-foot-label {
   font-family: var(--f-body);
   font-size: 7.5pt;
   font-weight: 600;
@@ -439,26 +440,26 @@ td strong {
   margin-top: 0;
 }
 
-.md-kpis ul,
-.md-steps ol,
-.md-cards ul,
+.md-kpis > ul,
+.md-steps > ol,
+.md-cards > ul,
 .md-checks ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.md-kpis ul,
-.md-steps ol,
-.md-cards ul {
+.md-kpis > ul,
+.md-steps > ol,
+.md-cards > ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(34mm, 1fr));
   gap: 4mm;
 }
 
-.md-kpis li,
-.md-steps li,
-.md-cards li {
+.md-kpis > :where(ul, ol) > li,
+.md-steps > :where(ul, ol) > li,
+.md-cards > :where(ul, ol) > li {
   margin: 0;
   border-radius: calc(2.5mm * var(--r));
   padding: 4mm 4.5mm;
@@ -472,31 +473,33 @@ td strong {
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-rule li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-rule > :where(ul, ol) > li {
   background: var(--surface);
   border-top: 2.5pt solid var(--accent);
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-filled li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-filled > :where(ul, ol) > li {
   background: var(--surface);
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-outline li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-outline > :where(ul, ol) > li {
   background: var(--card);
   border: 0.75pt solid var(--line);
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-plain li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-plain > :where(ul, ol) > li {
   padding: 0;
   border-radius: 0;
 }
 
-.md-kpis.md-look-rule li {
+.md-kpis.md-look-rule > :where(ul, ol) > li {
   border-top-color: var(--highlight);
 }
 
-.md-kpis li > strong:first-child,
-.md-kpis li > p:first-child > strong:first-child {
+.md-kpis > :where(ul, ol) > li > strong:first-child,
+.md-kpis > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+.md-kpis > :where(ul, ol) > li > p:first-child > strong:first-child,
+.md-kpis > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child {
   display: block;
   font-family: var(--f-display);
   font-weight: var(--heading-strong);
@@ -507,15 +510,16 @@ td strong {
   margin-bottom: 1.5mm;
 }
 
-.md-steps ol {
+.md-steps > ol {
   counter-reset: mdstep;
 }
 
-.md-steps li {
+.md-steps > :where(ul, ol) > li {
   counter-increment: mdstep;
 }
 
-.md-steps li::before {
+.md-steps > :where(ul, ol) > li::before,
+.md-steps > :where(ul, ol) > li > :where(.md-body)::before {
   content: counter(mdstep, decimal-leading-zero);
   display: block;
   font-family: var(--f-display);
@@ -526,10 +530,14 @@ td strong {
   margin-bottom: 2mm;
 }
 
-.md-steps li > strong:first-child,
-.md-steps li > p:first-child > strong:first-child,
-.md-cards li > strong:first-child,
-.md-cards li > p:first-child > strong:first-child {
+.md-steps > :where(ul, ol) > li > strong:first-child,
+.md-steps > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+.md-steps > :where(ul, ol) > li > p:first-child > strong:first-child,
+.md-steps > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child,
+.md-cards > :where(ul, ol) > li > strong:first-child,
+.md-cards > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+.md-cards > :where(ul, ol) > li > p:first-child > strong:first-child,
+.md-cards > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child {
   display: block;
   font-family: var(--f-display);
   font-weight: var(--heading);
@@ -555,7 +563,7 @@ td strong {
   height: 100%;
 }
 
-:is(.md-kpis, .md-steps, .md-cards) li strong:first-child > .md-icon:first-child {
+:is(.md-kpis, .md-steps, .md-cards) > :where(ul, ol) > li strong:first-child > .md-icon:first-child {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -571,10 +579,49 @@ td strong {
   color: var(--accent-soft);
 }
 
-.md-cards.md-look-rule li {
+.md-cards.md-look-rule > :where(ul, ol) > li {
   background: var(--card);
   border: 0.75pt solid var(--line);
   border-top: 2.5pt solid var(--accent);
+}
+
+/* Item foot (*** in an item of kpis, steps or cards, or in a col): at the bottom of
+   the item, after a thin rule. The items of a row share the rows of the grid
+   (subgrid), so their feet start at the same height. */
+.md-with-foot > :where(ul, ol) > li,
+.md-cols.md-with-foot > .md-col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.md-cols.md-with-foot > .md-col {
+  grid-row: 1 / span 2;
+}
+
+:is(.md-body, .md-foot) > :last-child {
+  margin-bottom: 0;
+}
+
+.md-foot {
+  margin-top: 3mm;
+  padding-top: 2.6mm;
+  border-top: 0.75pt solid var(--line);
+}
+
+.md-foot-empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.md-foot > :is(h6, .md-foot-label):first-child {
+  margin: 0 0 1.6mm;
+}
+
+.md-steps.md-with-foot > :where(ul, ol) > li::before {
+  content: none;
 }
 
 .md-checks li {

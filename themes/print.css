@@ -103,7 +103,8 @@ html {
 }
 
 /* Never below 6 pt on paper, whatever the scale. */
-.md-content h6 {
+.md-content h6,
+.md-content .md-foot-label {
   font-size: max(7.5pt, calc(6pt / var(--zoom)));
   margin: 0 0 2mm;
 }
@@ -188,8 +189,13 @@ html {
 }
 
 :is(.md-face-dark, .md-band) h6,
+:is(.md-face-dark, .md-band) .md-foot-label,
 :is(.md-face-dark, .md-band) li::marker {
   color: var(--highlight);
+}
+
+:is(.md-face-dark, .md-band) .md-foot {
+  border-color: color-mix(in srgb, var(--band-body) 22%, transparent);
 }
 
 :is(.md-face-dark, .md-band) .md-checks li {
@@ -200,18 +206,20 @@ html {
   border-color: var(--highlight);
 }
 
-:is(.md-face-dark, .md-band) :is(.md-kpis, .md-steps, .md-cards) li,
+:is(.md-face-dark, .md-band) :is(.md-kpis, .md-steps, .md-cards) > :where(ul, ol) > li,
 :is(.md-face-dark, .md-band) :is(.md-note, .md-warn) {
   background: color-mix(in srgb, var(--band-ink) 8%, var(--band));
   border-color: var(--highlight);
 }
 
-:is(.md-face-dark, .md-band) :is(.md-steps, .md-cards) li strong:first-child,
+:is(.md-face-dark, .md-band) :is(.md-steps, .md-cards) > :where(ul, ol) > li strong:first-child,
+:is(.md-face-dark, .md-band) :is(.md-steps, .md-cards) > :where(ul, ol) > li p:first-child > strong:first-child,
 :is(.md-face-dark, .md-band) :is(.md-title, .md-quote p, blockquote) {
   color: var(--band-ink);
 }
 
-:is(.md-face-dark, .md-band) .md-kpis li strong:first-child {
+:is(.md-face-dark, .md-band) .md-kpis > :where(ul, ol) > li strong:first-child,
+:is(.md-face-dark, .md-band) .md-kpis > :where(ul, ol) > li p:first-child > strong:first-child {
   color: var(--accent-soft);
 }
 
@@ -219,12 +227,12 @@ html {
   color: var(--accent-soft);
 }
 
-:is(.md-face-dark, .md-band) :is(.md-kpis, .md-steps, .md-cards) li strong:first-child > .md-icon:first-child {
+:is(.md-face-dark, .md-band) :is(.md-kpis, .md-steps, .md-cards) > :where(ul, ol) > li strong:first-child > .md-icon:first-child {
   background: color-mix(in srgb, var(--band-ink) 10%, transparent);
 }
 
 :is(.md-face-dark, .md-band) .md-look-plain:is(.md-note, .md-warn),
-:is(.md-face-dark, .md-band) .md-look-plain:is(.md-kpis, .md-steps, .md-cards) li {
+:is(.md-face-dark, .md-band) .md-look-plain:is(.md-kpis, .md-steps, .md-cards) > :where(ul, ol) > li {
   background: none;
 }
 

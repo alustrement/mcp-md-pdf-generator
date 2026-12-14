@@ -79,7 +79,8 @@ h5 {
 }
 
 /* Eyebrow (###### in Markdown): the question the heading answers. */
-h6 {
+h6,
+.md-foot-label {
   font-family: var(--f-body);
   font-size: 17px;
   font-weight: 600;
@@ -422,27 +423,27 @@ section::after {
   margin-bottom: 0;
 }
 
-.md-kpis ul,
-.md-steps ol,
-.md-cards ul,
+.md-kpis > ul,
+.md-steps > ol,
+.md-cards > ul,
 .md-checks ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.md-kpis ul,
-.md-steps ol,
-.md-cards ul {
+.md-kpis > ul,
+.md-steps > ol,
+.md-cards > ul {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 22px;
 }
 
-.md-kpis li,
-.md-steps li,
-.md-cards li {
+.md-kpis > :where(ul, ol) > li,
+.md-steps > :where(ul, ol) > li,
+.md-cards > :where(ul, ol) > li {
   margin: 0;
   padding: 26px 26px 24px;
   border-radius: calc(16px * var(--r));
@@ -450,8 +451,8 @@ section::after {
   line-height: 1.4;
 }
 
-.md-kpis li::before,
-.md-cards li::before {
+.md-kpis > :where(ul, ol) > li::before,
+.md-cards > :where(ul, ol) > li::before {
   content: none;
 }
 
@@ -461,31 +462,33 @@ section::after {
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-rule li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-rule > :where(ul, ol) > li {
   background: var(--surface);
   border-top: 4px solid var(--accent);
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-filled li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-filled > :where(ul, ol) > li {
   background: var(--surface);
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-outline li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-outline > :where(ul, ol) > li {
   background: var(--card);
   border: 1px solid var(--line);
 }
 
-:is(.md-kpis, .md-steps, .md-cards).md-look-plain li {
+:is(.md-kpis, .md-steps, .md-cards).md-look-plain > :where(ul, ol) > li {
   padding: 0;
   border-radius: 0;
 }
 
-.md-kpis.md-look-rule li {
+.md-kpis.md-look-rule > :where(ul, ol) > li {
   border-top-color: var(--highlight);
 }
 
-.md-kpis li > strong:first-child,
-.md-kpis li > p:first-child > strong:first-child {
+.md-kpis > :where(ul, ol) > li > strong:first-child,
+.md-kpis > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+.md-kpis > :where(ul, ol) > li > p:first-child > strong:first-child,
+.md-kpis > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child {
   display: block;
   font-family: var(--f-display);
   font-weight: var(--heading-strong);
@@ -496,15 +499,16 @@ section::after {
   margin-bottom: 10px;
 }
 
-.md-steps ol {
+.md-steps > ol {
   counter-reset: mdstep;
 }
 
-.md-steps li {
+.md-steps > :where(ul, ol) > li {
   counter-increment: mdstep;
 }
 
-.md-steps li::before {
+.md-steps > :where(ul, ol) > li::before,
+.md-steps > :where(ul, ol) > li > :where(.md-body)::before {
   content: counter(mdstep, decimal-leading-zero);
   display: block;
   font-family: var(--f-display);
@@ -515,10 +519,14 @@ section::after {
   margin-bottom: 14px;
 }
 
-.md-steps li > strong:first-child,
-.md-steps li > p:first-child > strong:first-child,
-.md-cards li > strong:first-child,
-.md-cards li > p:first-child > strong:first-child {
+.md-steps > :where(ul, ol) > li > strong:first-child,
+.md-steps > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+.md-steps > :where(ul, ol) > li > p:first-child > strong:first-child,
+.md-steps > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child,
+.md-cards > :where(ul, ol) > li > strong:first-child,
+.md-cards > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+.md-cards > :where(ul, ol) > li > p:first-child > strong:first-child,
+.md-cards > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child {
   display: block;
   font-family: var(--f-display);
   font-weight: var(--heading);
@@ -544,7 +552,7 @@ section::after {
   height: 100%;
 }
 
-:is(.md-kpis, .md-steps, .md-cards) li strong:first-child > .md-icon:first-child {
+:is(.md-kpis, .md-steps, .md-cards) > :where(ul, ol) > li strong:first-child > .md-icon:first-child {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -556,10 +564,49 @@ section::after {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
-.md-cards.md-look-rule li {
+.md-cards.md-look-rule > :where(ul, ol) > li {
   background: var(--card);
   border: 1px solid var(--line);
   border-top: 5px solid var(--accent);
+}
+
+/* Item foot (*** in an item of kpis, steps or cards, or in a col): at the bottom of
+   the item, after a thin rule. The items of a row share the rows of the grid
+   (subgrid), so their feet start at the same height. */
+.md-with-foot > :where(ul, ol) > li,
+.md-cols.md-with-foot > .md-col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.md-cols.md-with-foot > .md-col {
+  grid-row: 1 / span 2;
+}
+
+:is(.md-body, .md-foot) > :last-child {
+  margin-bottom: 0;
+}
+
+.md-foot {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.md-foot-empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.md-foot > :is(h6, .md-foot-label):first-child {
+  margin: 0 0 10px;
+}
+
+.md-steps.md-with-foot > :where(ul, ol) > li::before {
+  content: none;
 }
 
 .md-checks li {
@@ -644,8 +691,8 @@ section.tint {
   background: var(--tint);
 }
 
-section.tint .md-kpis li,
-section.tint .md-steps li {
+section.tint .md-kpis > :where(ul, ol) > li,
+section.tint .md-steps > :where(ul, ol) > li {
   background: var(--card);
 }
 
@@ -665,6 +712,7 @@ section.end :is(h1, h2, h3, h4, strong) {
 
 section.chapter h6,
 section.dark h6,
+section.dark .md-foot-label,
 section.end h6,
 section.dark h3 {
   color: var(--highlight);
@@ -687,29 +735,44 @@ section.end ul > li::before {
   background: var(--highlight);
 }
 
+section:is(.dark, .end) .md-checks li::before {
+  background: none;
+  border-color: var(--highlight);
+}
+
 section.dark a,
 section.end a {
   color: var(--band-ink);
   text-decoration-color: var(--highlight);
 }
 
-section.dark :is(.md-kpis li, .md-steps li, .md-cards li, .md-note) {
+section.dark .md-foot {
+  border-color: color-mix(in srgb, var(--band-body) 22%, transparent);
+}
+
+section.dark :is(.md-kpis > :where(ul, ol) > li, .md-steps > :where(ul, ol) > li, .md-cards > :where(ul, ol) > li, .md-note) {
   background: color-mix(in srgb, var(--band-ink) 6%, transparent);
   color: var(--band-body);
   border-color: color-mix(in srgb, var(--band-body) 16%, transparent);
 }
 
-section:is(.tint, .dark) :is(.md-kpis, .md-steps, .md-cards).md-look-plain li,
+section:is(.tint, .dark) :is(.md-kpis, .md-steps, .md-cards).md-look-plain > :where(ul, ol) > li,
 section.dark .md-note:is(.md-look-plain, .md-look-outline) {
   background: none;
 }
 
-section.dark .md-kpis li > strong:first-child,
-section.dark .md-kpis li > p:first-child > strong:first-child {
+section.dark .md-kpis > :where(ul, ol) > li > strong:first-child,
+section.dark .md-kpis > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+section.dark .md-kpis > :where(ul, ol) > li > p:first-child > strong:first-child,
+section.dark .md-kpis > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child {
   color: var(--accent-soft);
 }
 
-section.dark :is(.md-steps, .md-cards) li > strong:first-child,
+section.dark :is(.md-steps, .md-cards) > :where(ul, ol) > li > strong:first-child,
+section.dark :is(.md-steps, .md-cards) > :where(ul, ol) > li > :where(.md-body) > strong:first-child,
+section.dark :is(.md-steps, .md-cards) > :where(ul, ol) > li > p:first-child > strong:first-child,
+section.dark :is(.md-steps, .md-cards) > :where(ul, ol) > li > :where(.md-body) > p:first-child > strong:first-child,
+section.dark .md-checks li,
 section.dark .md-note .md-title {
   color: var(--band-ink);
 }
@@ -718,7 +781,7 @@ section:is(.dark, .chapter, .end) .md-icon {
   color: var(--accent-soft);
 }
 
-section:is(.dark, .chapter, .end) :is(.md-kpis, .md-steps, .md-cards) li strong:first-child > .md-icon:first-child {
+section:is(.dark, .chapter, .end) :is(.md-kpis, .md-steps, .md-cards) > :where(ul, ol) > li strong:first-child > .md-icon:first-child {
   background: color-mix(in srgb, var(--band-ink) 10%, transparent);
 }
 
