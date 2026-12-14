@@ -121,6 +121,16 @@ test('overflowing content is reported', async (t) => {
   assert.match(warn.mock.calls.map((c) => c.arguments[0]).join('\n'), /Face "front": the content is [\d.]+ mm too large/);
 });
 
+test('a band pushed past the face is reported; a band in its place is not', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const face = (lines) => `:::: face front\n${'A line.\n\n'.repeat(lines)}::: band\nContact\n:::\n::::\n`;
+  await build('format: business-card\noutputs: [final]', face(1));
+  assert.equal(warn.mock.callCount(), 0);
+  // Enough to push the band off the face, though each line stays between the margins.
+  await build('format: business-card\noutputs: [final]', face(8));
+  assert.match(warn.mock.calls.map((c) => c.arguments[0]).join('\n'), /Face "front": the content is [\d.]+ mm too large/);
+});
+
 test('mistakes give a clear error', async () => {
   await assert.rejects(build(''), /Missing "format"/);
   await assert.rejects(build('format: poster'), /Unknown format: poster \(available: a4, /);
