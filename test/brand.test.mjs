@@ -48,7 +48,7 @@ test('identity: the document completes the brand, without mixing people or compa
 test('look: document, then brand, then neutral theme', () => {
   const { look } = load({ look: { corners: 'square' } });
   assert.deepEqual([look.corners, look.cards, look.tables], ['square', 'filled', loadBrand({ ref: 'default' }).look.tables]);
-  assert.deepEqual(Object.keys(loadBrand({ ref: 'default' }).look), Object.keys(LOOK));
+  assert.deepEqual(Object.keys(loadBrand({ ref: 'default' }).look), Object.keys(LOOK).filter((key) => !LOOK[key].optional));
   assert.throws(() => load({ look: { corner: 'square' } }), /Unknown look option: corner \(available: corners, /);
   assert.throws(() => load({ look: { cards: 'shiny' } }), /Invalid look\.cards: shiny \(expected: rule, outline, filled, plain\)/);
   assert.throws(() => load({ look: { headingWeight: 'bold' } }), /Invalid look\.headingWeight: bold \(expected: 400 to 900\)/);

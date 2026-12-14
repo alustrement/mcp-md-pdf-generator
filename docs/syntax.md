@@ -137,6 +137,7 @@ Just before the **bold** title of a `kpis`, `steps` or `cards` item, the symbol 
 - **Quotes** `>`: colored rule.
 - **Diagrams**: ` ```mermaid ` blocks, rendered to SVG in the brand colors. Prefer `flowchart TD` (vertical) in documents; in slides, `LR` with 6 nodes at most.
 - **Attributes** `{.class}` at the end of a line (markdown-it-attrs), for example `![](photo.jpg){.portrait}`.
+- **Image shapes**: `{.shape-square}`, `{.shape-soft}`, `{.shape-round}`, `{.shape-circle}` or `{.shape-leaf}` after an image changes its shape; `look.images` sets the shape of every photo of the brand.
 - **Footnotes** `[^1]`: grouped at the end of the document.
 - **Images**: paths relative to the `.md` file.
 
@@ -168,6 +169,7 @@ look:
 | `markers` | small decorative dots | `round` (round), `square` (square), `none` (none (bullets stay)) |
 | `numbers` | chapter and step numbers | `padded` (01, 02), `plain` (1, 2) |
 | `icons` | style of the pictograms (Material Symbols) | `outlined` (outlined), `rounded` (rounded), `sharp` (sharp) |
+| `images` | shape of photos and portraits (not logos, pictograms or QR codes); left out, each layout keeps its own | `square` (right angles), `soft` (slightly rounded), `round` (clearly rounded), `circle` (disc, cropped square), `leaf` (rounded, one corner much more (bottom left)) |
 
 ## Documents (`mcp-md-pdf-generator doc`)
 

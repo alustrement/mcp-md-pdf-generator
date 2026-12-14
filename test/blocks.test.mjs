@@ -164,3 +164,30 @@ test('print: on A4, the title of a hero sits between # and ##', async () => {
     await browser.close();
   }
 });
+
+// Image shapes -------------------------------------------------------------------
+
+test('look.images shapes every photo, {.shape-…} one of them, never logos', async () => {
+  const { resolveLook } = await import('../lib/look.mjs');
+  assert.equal(resolveLook({ images: 'leaf' }).images, 'leaf');
+  assert.throws(() => resolveLook({ images: 'oval' }), /Invalid look.images: oval/);
+  const brand = loadBrand({ ref: 'default' });
+  assert.equal(brand.look.images, undefined, 'left out, each layout keeps its own');
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    for (const kind of ['doc', 'slides', 'print']) {
+      const css = [tokens(brand), ...(kind === 'print' ? ['doc', 'print'] : [kind]).map((k) => readFileSync(join(ROOT, `themes/${k}.css`), 'utf8')), lookCss({ ...brand.look, images: 'circle' }, kind)].join('\n');
+      const wrap = { doc: ['<main>', '</main>'], slides: ['<section>', '</section>'], print: ['<main class="md-content" style="--zoom: 1">', '</main>'] }[kind];
+      const img = (cls) => `<img class="${cls}" style="width: 120px; height: 160px" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'/>">`;
+      await page.setContent(`<!doctype html><style>${css}</style>${wrap[0]}${img('portrait')}${img('shape-leaf')}${img('shape-square')}${img('logo')}${wrap[1]}`);
+      const radius = await page.evaluate(() => [...document.images].map((i) => getComputedStyle(i).borderBottomLeftRadius));
+      assert.equal(radius[0], '50%', `${kind}: look.images`);
+      assert.match(radius[1], /^min\(36%, /, `${kind}: leaf, 36 % of the width at most`);
+      assert.equal(radius[2], '0px', `${kind}: square`);
+      assert.notEqual(radius[3], '50%', `${kind}: logo`);
+    }
+  } finally {
+    await browser.close();
+  }
+});
