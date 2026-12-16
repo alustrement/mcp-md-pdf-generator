@@ -1,4 +1,4 @@
-// Identity, look, block options, guide, and neutrality of the public files.
+// Identity, look, block options, reference, and neutrality of the public files.
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -7,7 +7,6 @@ import { after, test } from 'node:test';
 import { ROOT, loadBrand } from '../lib/brand.mjs';
 import { buildDoc } from '../lib/doc.mjs';
 import { parseSource } from '../lib/frontmatter.mjs';
-import { findTopic, renderExample, topics } from '../lib/guide.mjs';
 import { LOOK } from '../lib/look.mjs';
 import { iconPaths } from '../lib/icons.mjs';
 import { BLOCKS, createMd } from '../lib/markdown.mjs';
@@ -58,8 +57,8 @@ test('options of a block', (t) => {
   const warn = t.mock.method(console, 'warn', () => {});
   const open = (line) => createMd('en', dir, load({}).look).render(`${line}\n- **A** b\n:::\n`).match(/^<div [^>]*>/)[0];
   assert.equal(open('::: cards'), '<div class="md-block md-cards md-look-filled">');
-  assert.equal(open('::: cards {cols=2 look=rule .mine}'), '<div class="md-block md-cards md-has-cols mine md-look-rule" style="--cols: 2">');
-  assert.match(createMd('en', dir, load({}).look).render('::: note My title {look=plain}\nText\n:::'), /md-look-plain">\n<p class="md-title">My title<\/p>/);
+  assert.equal(open('::: cards {cols=2 .mine}'), '<div class="md-block md-cards md-has-cols mine md-look-filled" style="--cols: 2">');
+  assert.match(createMd('en', dir, load({}).look).render('::: note My title\nText\n:::'), /md-look-filled">\n<p class="md-title">My title<\/p>/);
   assert.match(open('::: cols {widths=1:2}'), /grid-template-columns: minmax\(0, 1fr\) minmax\(0, 2fr\)/);
   assert.equal(warn.mock.callCount(), 0);
   assert.equal(open('::: cards {cols=2;color:red}'), '<div class="md-block md-cards md-look-filled">');
@@ -73,17 +72,9 @@ test('a file without a frontmatter is accepted', async () => {
   assert.equal((await buildDoc(file, { brand: 'default' })).length, 1);
 });
 
-test('guide: every block has a topic, and every example renders without a warning', async (t) => {
-  const warn = t.mock.method(console, 'warn', () => {});
-  for (const name of Object.keys(BLOCKS)) findTopic(name);
-  assert.equal(findTopic('::: cards').name, 'cards');
-  assert.throws(() => findTopic('nothing'), /Unknown topic: nothing \(available: headings, /);
-  for (const topic of topics()) {
-    for (const key of topic.look) assert.ok(LOOK[key], `${topic.name}: ${key}`);
-    const { png } = await renderExample(topic.example, { as: topic.output, brand: 'default' });
-    assert.ok(png.length > 1000, topic.name);
-    assert.deepEqual(warn.mock.calls.map((c) => c.arguments[0]).filter((m) => m.startsWith('⚠')), [], topic.name);
-  }
+test('the reference lists every block', () => {
+  const doc = readFileSync(join(ROOT, 'docs/syntax.md'), 'utf8');
+  for (const name of Object.keys(BLOCKS)) assert.match(doc, new RegExp(`\`:{3,5} ${name}\\b`), name);
 });
 
 test('the reference lists every look option and value', () => {

@@ -1,6 +1,6 @@
 # Markdown syntax
 
-Reference shared by documents (`mcp-md-pdf-generator doc`), slide decks (`mcp-md-pdf-generator slides`) and print pieces (`mcp-md-pdf-generator print`). One topic at a time, with an image of the result: `mcp-md-pdf-generator guide <topic>`. Everything on paper: `mcp-md-pdf-generator cheatsheet`.
+Reference shared by A4 documents (`mcp-md-pdf-generator doc`) and 16:9 slide decks (`mcp-md-pdf-generator slides`).
 
 ## Editorial conventions
 
@@ -56,49 +56,23 @@ A block opens with `::: name` and closes with `:::`. To nest blocks, the parent 
 | `::: warn Title` | point of attention | free text |
 | `::: key Title` | dark panel: key message | free text |
 | `::: quote Author` | pull quote, author below | one paragraph |
-| `::: hero` | title, introduction and image side by side (opening of a page) | `######` eyebrow, a heading, a paragraph, an image `![](…)` |
 | `::: kpis` | key figures as cards | list `- **42%** label` |
 | `::: steps` | numbered steps | list `1. **Title** description` |
 | `::: cards` | cards (offers, options) | list `- **Title** description` |
 | `::: checks` | checklist (deliverables, benefits) | plain list |
 | `::::: cols` + `:::: col` | equal columns (2 to 4) | one `:::: col` per column |
 | `::: qr https://…` | QR code of the text after `qr` | its caption (optional) |
-| `::: center` | centered content | free |
 | `::: small` | smaller text | free |
 
-In `kpis`, `steps` and `cards`, each item **starts** with the `**bold**` text used as its figure or title. Aim for 3 to 4 items, 5 at most.
+In `kpis`, `steps` and `cards`, each item **starts** with the `**bold**` text used as its figure or title. Aim for 3 to 4 items, 5 at most. The frame of each kind of block comes from the brand (`look`).
 
-**Item foot**: in an item of `kpis`, `steps` or `cards`, or in a `col`, a `***` rule, indented like the text of the item, separates the body from the foot. The foot stays at the bottom after a thin line, and the feet of a row start at the same height. `foot="You get"` labels every foot; a `######` at the start of a foot replaces the label. An item can hold paragraphs, lists and blocks (the parent then takes more colons). Never `---` there: it separates slides.
-
-```markdown
-:::: steps {cols=3 foot="You get"}
-1. **Listen** Interviews with staff and visitors.
-
-   ***
-   A summary of the needs.
-2. **Design** Two layouts, tested on site.
-
-   ***
-   ::: checks
-   - Plans
-   - Budget
-   :::
-::::
-```
-
-Options go in braces at the end of the opening line, after the title if there is one: `::: cards {cols=2 look=filled}`.
+Options go in braces at the end of the opening line, after the title if there is one: `::: cards {cols=2}`.
 
 | Option | Blocks | Effect |
 |---|---|---|
 | `cols=2` | `kpis`, `steps`, `cards` | items per row, 1 to 6 (default: automatic) |
 | `widths=1:2` | `cols` | proportions of the columns (default: equal) |
-| `image=left` | `hero` | image on the left (default: right) |
-| `width=35%` | `hero` | share of the image (default: 28 %) |
 | `size=30mm` | `qr` | width of the code (default: 24 mm, 200 px on slides) |
-| `color=accent` | `qr` | color of the modules: `ink` (default), `body`, `accent`, `accentDark`, `band` |
-| `logo=:name:` or `logo={{logo}}` | `qr` | pictogram or image in the middle of the code |
-| `foot="You get"` | `kpis`, `steps`, `cards`, `cols` | label above the foot of each item (after `***`) |
-| `look=rule`, `outline`, `filled` or `plain` | `note`, `warn`, `kpis`, `steps`, `cards` | frame of this block only |
 | `.my-class` | all | CSS class, for the stylesheet of the brand |
 
 ```markdown
@@ -137,7 +111,7 @@ Just before the **bold** title of a `kpis`, `steps` or `cards` item, the symbol 
 - **Quotes** `>`: colored rule.
 - **Diagrams**: ` ```mermaid ` blocks, rendered to SVG in the brand colors. Prefer `flowchart TD` (vertical) in documents; in slides, `LR` with 6 nodes at most.
 - **Attributes** `{.class}` at the end of a line (markdown-it-attrs), for example `![](photo.jpg){.portrait}`.
-- **Image shapes**: `{.shape-square}`, `{.shape-soft}`, `{.shape-round}`, `{.shape-circle}` or `{.shape-leaf}` after an image changes its shape; `look.images` sets the shape of every photo of the brand.
+- **Image shapes**: `look.images` sets the shape of every photo of the brand.
 - **Footnotes** `[^1]`: grouped at the end of the document.
 - **Images**: paths relative to the `.md` file.
 
@@ -173,6 +147,8 @@ look:
 
 ## Documents (`mcp-md-pdf-generator doc`)
 
+Always A4 portrait.
+
 ### Frontmatter
 
 ```yaml
@@ -181,8 +157,6 @@ brand: my-brand                         # declared name or path relative to the 
 title: Refurbishing the ==Riverside Library==   # otherwise, the first "#" of the file
 subtitle: One sentence that sums up the promise of the document.
 eyebrow: Proposal                       # document type, above the title on the cover page
-format: a4                              # a4 | a5 | letter | a format of the brand | { size: [width, height] } in mm
-orientation: portrait                   # portrait | landscape
 client: Town of Example
 clientLogo: client-logo.png             # optional, path relative to the .md
 date: 2026-01-15                        # default: today; free text accepted
@@ -220,7 +194,7 @@ lang: en                                # en | fr (labels, quotes, date; default
 
 ## Slides (`mcp-md-pdf-generator slides`)
 
-[Marp](https://marpit.marp.app/) syntax: `---` separates slides. The default directives (brand theme, pagination, signed footer) are added automatically.
+Always 16:9. [Marp](https://marpit.marp.app/) syntax: `---` separates slides. The default directives (brand theme, pagination, signed footer) are added automatically.
 
 ### Frontmatter
 
@@ -255,99 +229,6 @@ paginate: true
 - Speaker notes: an HTML comment `<!-- … -->` at the end of a slide (`--notes` to include them in the PDF).
 - Marp background images: `![bg right:40%](image.jpg)`, `![bg](image.jpg)`.
 
-### Formats
+### Output files
 
 - `pdf` (default, with bookmarks), `html` (default, keyboard navigation, presenter mode with `p`, full screen with `f`)
-
-## Print pieces (`mcp-md-pdf-generator print`)
-
-Business cards, flyers and any other piece made of full pages: no header, footer, contents or cover page. Each build writes two PDFs:
-
-- `name.pdf`: trimmed size, for screens and email;
-- `name-printer.pdf`: with bleed, for the print shop. The trim and bleed boxes are set in the file.
-
-### Frontmatter
-
-```yaml
----
-title: Business card
-format: business-card       # required, see below
-orientation: landscape      # optional: swaps width and height if needed
-bleed: 3                    # mm of background beyond the trim edge (printer file)
-cropMarks: false            # true: crop marks (printer file); many online print shops refuse them
-colorMode: rgb              # rgb | cmyk (printer file only)
-iccProfile: fogra39         # cmyk: fogra39 | fogra47 | gracol | path of an .icc file
-outputs: [final, printer]   # default: both
-safe: 3                     # mm inside the trim edge that text stays out of
-margin: 5.5                 # mm from the trim edge to the content (default: from the size)
-text: 7                     # body text in points (default: from the size)
----
-```
-
-| `format` | Trimmed size |
-|---|---|
-| `business-card` | 85 × 55 mm |
-| `flyer-a5` | 148 × 210 mm |
-| `flyer-a4` | 210 × 297 mm |
-| `a4`, `a5`, `letter` | same sizes as documents |
-| a format of the brand | declared in `formats` in its `brand.json` |
-| `{ size: [100, 210], safe: 4 }` | any size, in mm |
-
-### Faces
-
-One `face` block = one page. After the name come a label (`front`, `back`…) and a background: `light` (default), `tint` or `dark`. Everything must be inside a face; a file without any `face` block is a single light face.
-
-```markdown
-::::: face front light
-![]({{portrait}}){.portrait}
-
-# {{person}}
-
-{{company}}
-
-:::: bottom
-- {{email}}
-- {{website}}
-::::
-:::::
-
-::::: face back dark
-###### For growing companies
-
-# Documents that ==look like you==
-:::::
-```
-
-| Block | Output |
-|---|---|
-| `:::: bottom` | content pushed to the bottom of the face |
-| `:::: band` | dark strip across the face; placed last, it runs down to the edge |
-
-All the other blocks work too. Text, blocks and titles are scaled to the format. `![]({{portrait}}){.portrait}` goes to the top right corner.
-
-### Rules
-
-- One idea per face, very little text.
-- Text of at least 6 pt on a business card.
-- Content that does not fit is cut off: the build reports it, face by face.
-
-### RGB or CMYK?
-
-Presses print in CMYK; screens display RGB. The final file always stays in RGB. For the printer file, the print shop's instructions decide:
-
-| Situation | `colorMode` |
-|---|---|
-| The print shop asks for CMYK, or prints in offset | `cmyk`, with the profile it names |
-| The print shop asks for RGB, or converts files itself | `rgb` |
-| Office or home printer | `rgb` |
-
-| `iccProfile` | Paper and region |
-|---|---|
-| `fogra39` (default) | coated paper (glossy, silk), Europe |
-| `fogra47` | uncoated paper, Europe |
-| `gracol` | coated paper, North America |
-| path of an `.icc` file | profile supplied by the print shop |
-
-- Bright colors, greens, blues and oranges above all, look duller in CMYK: the inks cannot reach them. Very pale tints can turn grayish. Most PDF viewers only approximate CMYK on screen: ask for a printed proof when the exact shade matters.
-- Dark text in a brand color is printed with several inks. Keep very small text large and bold enough to stay sharp.
-- The settings of the usual print shop (`colorMode`, `iccProfile`, `bleed`, `cropMarks`) can be saved once in the brand, under `print` in its `brand.json`.

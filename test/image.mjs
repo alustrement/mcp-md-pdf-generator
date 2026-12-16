@@ -30,8 +30,8 @@ try {
   const client = new Client({ name: 'test', version: '1' });
   await client.connect(new StreamableHTTPClientTransport(new URL(`${url}/mcp`), { requestInit: { headers: { authorization: 'Bearer test' } } }));
   const body = '# {{company}}\n\n```mermaid\nflowchart LR\n  A --> B\n```\n';
-  for (const [kind, front, count] of [['doc', '', 1], ['slides', '', 2], ['print', 'format: a5\ncolorMode: cmyk\n', 2]]) {
-    const r = await client.callTool({ name: `generate_${kind}`, arguments: { markdown: `---\ntitle: T\n${front}---\n\n${body}` } }, undefined, { timeout: 120_000 });
+  for (const [kind, count] of [['doc', 1], ['slides', 2]]) {
+    const r = await client.callTool({ name: `generate_${kind}`, arguments: { markdown: `---\ntitle: T\n---\n\n${body}` } }, undefined, { timeout: 120_000 });
     const text = r.content[0].text;
     assert.ok(!r.isError, text);
     assert.doesNotMatch(text, /Warning/);

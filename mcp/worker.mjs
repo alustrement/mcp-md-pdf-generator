@@ -1,12 +1,10 @@
 // One build or preview, in its own process: a stuck or failing job never affects
 // the server, and jobs running side by side do not share warnings or settings.
 import { buildDoc } from '../lib/doc.mjs';
-import { renderExample } from '../lib/guide.mjs';
 import { contactSheet } from '../lib/preview.mjs';
-import { buildPrint } from '../lib/print.mjs';
 import { buildSlides } from '../lib/slides.mjs';
 
-const BUILD = { doc: buildDoc, slides: buildSlides, print: buildPrint };
+const BUILD = { doc: buildDoc, slides: buildSlides };
 
 const warnings = [];
 console.log = console.info = (...a) => console.error(...a);
@@ -18,10 +16,6 @@ console.warn = (...a) => {
 };
 
 async function run({ kind, input, options, preview }) {
-  if (kind === 'example') {
-    const { png, ...counts } = await renderExample(input, options);
-    return { written: [], warnings, sheet: { ...counts, png: png.toString('base64') } };
-  }
   const written = kind === 'preview' ? [input] : await BUILD[kind](input, options);
   const pdf = written.find((f) => f.endsWith('.pdf'));
   let sheet;

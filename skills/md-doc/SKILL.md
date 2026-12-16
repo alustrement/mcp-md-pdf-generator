@@ -7,7 +7,7 @@ allowed-tools: Read, Write, Edit, Bash(mcp-md-pdf-generator *)
 
 # /md-doc: PDF document
 
-Syntax, then the editorial guidelines of the brand: `mcp-md-pdf-generator guide all [--brand brand]` (read it before writing or adapting a document). One topic with an image: `mcp-md-pdf-generator guide <topic> -o example.png`. Starting point: `mcp-md-pdf-generator new doc <file.md>`.
+Syntax, then the editorial guidelines of the brand: `mcp-md-pdf-generator guide [--brand brand]` (read it before writing or adapting a document). Starting point: `mcp-md-pdf-generator new doc <file.md>`.
 
 If the command is missing, tell the user to install it: `npm install -g .` in the folder of the tool.
 
@@ -15,14 +15,14 @@ Write the document in the user's language, or the one they ask for. Set `lang` i
 
 ## Workflow
 
-1. **Choose the brand**: `mcp-md-pdf-generator brands` lists the brands and their folder (`*` = default). Take, in order, the one the user names, the one in the frontmatter (`brand:`), the default one. Its editorial guidelines, at the end of `guide all`, set the audience and the tone. Leave `--brand` out when the frontmatter or the default already fits.
+1. **Choose the brand**: `mcp-md-pdf-generator brands` lists the brands and their folder (`*` = default). Take, in order, the one the user names, the one in the frontmatter (`brand:`), the default one. Its editorial guidelines, at the end of `guide`, set the audience and the tone. Leave `--brand` out when the frontmatter or the default already fits.
 2. **Identify the source** in `$ARGUMENTS`:
    - an existing `.md` file: read it;
    - a brief or a topic: write the document;
    - nothing: ask for the file or the topic.
 3. **Settle the names and contact details.** Take, in order: what the user gives; what the brand contains (`identity` in its `brand.json`); what you already know about the user from the conversation, their instructions or a file they pointed to (an email signature, an earlier document). Put what the brand does not have under `identity` in the frontmatter (`person`, `role`, `company`, `email`, `phone`, `website`…; phone numbers in quotes) and use the variables (`{{email}}`…) in the text.
    - Only use details that clearly belong to the person or company the piece is for.
-   - Never guess one, such as an email address built from a name. If the piece needs it (business card, contact card), ask; otherwise leave it out.
+   - Never guess one, such as an email address built from a name. If the piece needs it (contact card, closing slide), ask; otherwise leave it out.
    - In the report, list the details used and where they come from, so that the user can correct them.
 4. **Prepare the Markdown** following the guide:
    - frontmatter: `title`, `eyebrow` (document type), `client`, `subtitle` if relevant, `confidential` and `contact` for a client document;
@@ -55,4 +55,4 @@ Write the document in the user's language, or the one they ask for. Set `lang` i
 ## Content guidelines
 
 - Prices: never invent any. Use the ones the user provides; otherwise leave an explicit field to complete ("[amount to be confirmed]").
-- Identity and brand-specific styles: in the brand folder (`brand.json`, `doc.css`). Shape of the layout: `look`, in the frontmatter for one document, in `brand.json` for the brand (`guide look`). Change a brand only if the user asks for it.
+- Identity and brand-specific styles: in the brand folder (`brand.json`, `doc.css`). Shape of the layout: `look`, in the frontmatter for one document, in `brand.json` for the brand ("Look" in the guide). Change a brand only if the user asks for it.

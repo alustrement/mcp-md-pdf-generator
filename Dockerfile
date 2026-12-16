@@ -1,5 +1,5 @@
-# Generic image: HTTP server with everything it needs (Chromium, Ghostscript as
-# WebAssembly, fonts) and no brand but the neutral one. Brands are added in /brands.
+# Generic image: HTTP server with everything it needs (Chromium, fonts) and no brand
+# but the neutral one. Brands are added in /brands.
 
 # Dependencies are fetched on the machine that builds, for the target architecture.
 FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS deps

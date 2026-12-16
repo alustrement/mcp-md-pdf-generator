@@ -80,12 +80,12 @@ after(async () => {
 test('stdio: builds and previews local files', async () => {
   const local = await connect(new StdioClientTransport({ command: process.execPath, args: [CLI, 'mcp'], env, stderr: 'ignore' }));
   try {
-    const output = join(dir, 'new/card.pdf');
-    const markdown = '---\ntitle: Card\nformat: business-card\ncolorMode: cmyk\n---\n\n# {{company}}\n';
-    const r = await call(local, 'generate_print', { markdown, output });
+    const output = join(dir, 'new/note.pdf');
+    const markdown = '---\ntitle: Note\ncover: false\n---\n\n# {{company}}\n';
+    const r = await call(local, 'generate_doc', { markdown, output });
     assert.ok(!r.isError, r.content[0].text);
     assert.deepEqual(r.content.map((c) => c.type), ['text', 'image']);
-    assert.deepEqual(links(r), [output, output.replace('.pdf', '-printer.pdf')]);
+    assert.deepEqual(links(r), [output]);
     assert.match(await text(readFileSync(output)), /Acme/);
 
     const preview = await call(local, 'preview_pdf', { pdf: output, first: 1 });
@@ -99,7 +99,8 @@ test('stdio: builds and previews local files', async () => {
 
 test('HTTP: returns download links, and previews them', async () => {
   const { tools } = await remote.listTools();
-  assert.deepEqual(Object.keys(tools.find((t) => t.name === 'generate_print').inputSchema.properties), ['markdown', 'brand']);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['generate_doc', 'generate_slides', 'get_guide', 'preview_pdf']);
+  assert.deepEqual(Object.keys(tools.find((t) => t.name === 'generate_doc').inputSchema.properties), ['markdown', 'brand', 'html']);
   const r = await call(remote, 'generate_doc', { markdown: '---\ntitle: My Report\n---\n\n## One\n\nText.\n', html: true });
   assert.ok(!r.isError, r.content[0].text);
   const [pdf, html] = links(r);
@@ -114,25 +115,12 @@ test('HTTP: returns download links, and previews them', async () => {
   }
 });
 
-test('HTTP: interactive cheat sheet', async () => {
-  assert.match((await call(remote, 'show_syntax', {})).content[0].text, /\*\*cards\*\*/);
-  const cards = await call(remote, 'show_syntax', { topic: 'cards', brand: 'default' });
-  assert.deepEqual(cards.content.map((c) => c.type), ['text', 'image']);
-  assert.match(cards.content[0].text, /::: cards[\s\S]*`outline`/);
-  const own = await call(remote, 'show_syntax', { markdown: '::: cards {cols=7}\n- **A** b\n:::' });
-  assert.match(own.content[0].text, /^Warning: .*invalid cols "7"/);
-  assert.equal(own.content[1].type, 'image');
-  assert.match((await call(remote, 'show_syntax', { topic: 'nothing' })).content[0].text, /Unknown topic/);
-  assert.ok((await call(remote, 'show_syntax', { topic: 'cards', brand: `${dir}/brands/acme` })).isError);
-  const icons = await call(remote, 'show_syntax', { topic: 'material', brand: 'default' });
-  assert.deepEqual(icons.content.map((c) => c.type), ['text', 'image']);
-  assert.match(icons.content[0].text, /^# Pictograms\n[\s\S]*Material Symbols[\s\S]*- :groups: \*\*Training\*\*/);
-  assert.match(icons.content[0].text, /- `icons`, .*`outlined` .*`rounded` .*`sharp` .*Here: `outlined`\./);
-  const symbol = await call(remote, 'show_syntax', { markdown: '::: cards\n- :rocket_launch: **Launch** Soon.\n:::' });
-  assert.deepEqual(symbol.content.map((c) => c.type), ['image']);
-  assert.match((await call(remote, 'get_guide', {})).content[0].text, /## Pictograms\n\n`:name:`.*Material Symbols/);
+test('HTTP: guide and prompts', async () => {
+  const guide = (await call(remote, 'get_guide', {})).content[0].text;
+  assert.match(guide, /^# Hosted server/);
+  assert.match(guide, /## Pictograms\n\n`:name:`.*Material Symbols/);
   assert.match((await remote.getPrompt({ name: 'md-doc', arguments: { topic: 'a report' } })).messages[0].content.text, /Material Symbols pictogram/);
-  assert.match((await remote.getPrompt({ name: 'md-help', arguments: {} })).messages[0].content.text, /show_syntax/);
+  assert.deepEqual((await remote.listPrompts()).prompts.map((p) => p.name).sort(), ['md-doc', 'md-slides']);
   assert.match(remote.getInstructions(), /Never guess/);
 });
 
@@ -155,8 +143,8 @@ test('HTTP: a document reaches neither the files of the server nor the network',
 new WebSocket("${web.replace('http', 'ws')}/ws");</script>
 
 ![](${secret}) ![](${web}/md)`;
-  for (const [tool, front] of [['generate_doc', ''], ['generate_slides', ''], ['generate_print', 'format: a5']]) {
-    const r = await call(remote, tool, { markdown: `---\ntitle: T\n${front}\n---\n\n# Attack\n\n${attack}\n` });
+  for (const tool of ['generate_doc', 'generate_slides']) {
+    const r = await call(remote, tool, { markdown: `---\ntitle: T\n---\n\n# Attack\n\n${attack}\n` });
     assert.ok(!r.isError, r.content[0].text);
     for (const link of links(r)) {
       const data = await download(link);
@@ -166,13 +154,13 @@ new WebSocket("${web.replace('http', 'ws')}/ws");</script>
   assert.deepEqual(visits, []);
 
   const refused = async (front, expected, args = {}) => {
-    const r = await call(remote, 'generate_print', { markdown: `---\nformat: a5\n${front}\n---\n\n# T\n`, ...args });
+    const r = await call(remote, 'generate_doc', { markdown: `---\n${front}\n---\n\n# T\n`, ...args });
     assert.ok(r.isError);
     assert.match(r.content[0].text, expected);
   };
   await refused(`brand: ${dir}/brands/acme`, /Unknown brand: .* \(available: default, .*acme\)$/);
   await refused('', /Unknown brand/, { brand: `${dir}/brands/acme` });
-  await refused(`colorMode: cmyk\niccProfile: ${join(ROOT, 'profiles/fogra39.icc')}`, /Unknown iccProfile/);
+  await refused('format: a5', /Documents are A4 only/);
   assert.ok((await call(remote, 'get_guide', { brand: `${dir}/brands/acme` })).isError);
 });
 

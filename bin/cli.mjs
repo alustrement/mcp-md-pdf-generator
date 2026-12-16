@@ -1,11 +1,9 @@
 #!/usr/bin/env node
-// mcp-md-pdf-generator doc <file.md>            → PDF document (cover page, contents, headers)
-// mcp-md-pdf-generator slides <file.md>         → HTML + PDF slide deck (Marp)
-// mcp-md-pdf-generator print <file.md>          → business card, flyer… (final + printer PDFs)
+// mcp-md-pdf-generator doc <file.md>            → A4 PDF document (cover page, contents, headers)
+// mcp-md-pdf-generator slides <file.md>         → 16:9 HTML + PDF slide deck (Marp)
 // mcp-md-pdf-generator preview <file.pdf>       → pages as one PNG image, to check a layout
 // mcp-md-pdf-generator new <template> <file.md> → copies a starter template
-// mcp-md-pdf-generator guide [topic]            → how to write something, with an example
-// mcp-md-pdf-generator cheatsheet               → every example, as a PDF in the brand's look
+// mcp-md-pdf-generator guide                   → syntax and the brand's editorial guidelines
 // mcp-md-pdf-generator brands                   → available brands and their folder
 // mcp-md-pdf-generator mcp                      → MCP server over stdio
 // mcp-md-pdf-generator serve                    → MCP server over HTTP
@@ -19,12 +17,9 @@ const TEMPLATES = readdirSync(join(ROOT, 'templates')).map((f) => f.replace(/\.m
 const USAGE = `Usage:
   mcp-md-pdf-generator doc <file.md> [-o output.pdf] [--brand brand] [--html]
   mcp-md-pdf-generator slides <file.md> [-o output.pdf] [--brand brand] [--format pdf,html] [--notes]
-  mcp-md-pdf-generator print <file.md> [-o output.pdf] [--brand brand]
   mcp-md-pdf-generator preview <file.pdf> [-o output.png] [--pages 2-3] [--dpi 50] [--cols 4]
   mcp-md-pdf-generator new ${TEMPLATES.join('|')} <file.md>
-  mcp-md-pdf-generator guide [topic] [-o example.png] [--brand brand]
-  mcp-md-pdf-generator guide all [--brand brand]
-  mcp-md-pdf-generator cheatsheet [-o output.pdf] [--brand brand]
+  mcp-md-pdf-generator guide [--brand brand]
   mcp-md-pdf-generator brands
   mcp-md-pdf-generator mcp      MCP server over stdio, for a client on this machine
   mcp-md-pdf-generator serve    MCP server over HTTP, set up with MD_PDF_* variables (see the README)
@@ -80,25 +75,8 @@ async function main() {
   }
 
   if (cmd === 'guide') {
-    const [name] = rest;
-    if (name === 'all') {
-      const { editorial } = loadBrand({ ref: values.brand });
-      return console.log([readFileSync(join(ROOT, 'docs/syntax.md'), 'utf8'), editorial].filter(Boolean).join('\n\n'));
-    }
-    const { findTopic, renderExample, topicList, topicText } = await import('../lib/guide.mjs');
-    if (!name) return console.log(`${topicList()}\n\nOne topic: guide <topic>, with -o example.png to see it. Full reference: guide all.`);
-    const topic = findTopic(name);
-    console.log(topicText(topic, values.brand));
-    if (!values.out) return;
-    const { png } = await renderExample(topic.example, { as: topic.output, brand: values.brand });
-    writeFileSync(values.out, png);
-    return console.log(`\n✓ ${values.out}`);
-  }
-
-  if (cmd === 'cheatsheet') {
-    const { buildCheatsheet } = await import('../lib/guide.mjs');
-    const [pdf] = await buildCheatsheet(resolve(values.out ?? 'cheatsheet.pdf'), { brand: values.brand });
-    return console.log(`✓ ${pdf}`);
+    const { editorial } = loadBrand({ ref: values.brand });
+    return console.log([readFileSync(join(ROOT, 'docs/syntax.md'), 'utf8'), editorial].filter(Boolean).join('\n\n'));
   }
 
   const input = rest[0];
@@ -113,9 +91,6 @@ async function main() {
     const { buildSlides } = await import('../lib/slides.mjs');
     const formats = (values.format ?? 'pdf,html').split(',').map((f) => f.trim().toLowerCase());
     written = await buildSlides(input, { out: values.out, formats, notes: values.notes, brand: values.brand });
-  } else if (cmd === 'print') {
-    const { buildPrint } = await import('../lib/print.mjs');
-    written = await buildPrint(input, { out: values.out, brand: values.brand });
   } else if (cmd === 'preview') {
     const range = values.pages?.match(/^([1-9]\d*)(?:-([1-9]\d*))?$/);
     const first = Number(range?.[1] ?? 1);
